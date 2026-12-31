@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "id": "leessyne",
+  "handle": "@leessyne",
+  "name": "리씨네 살림메모",
+  "kicker": "LEESSYNE — LIVING ARCHIVE",
+  "tagline": "살림 고민은 짧게, 쓰는 건 오래. 매일의 살림을 매거진처럼 기록합니다.",
+  "moodBadges": [
+    "종합 살림",
+    "리믹스 허브",
+    "아카이브 모드"
+  ],
+  "theme": {
+    "display": "serif",
+    "bg": "#F7F2E8",
+    "surface": "#FFFDF9",
+    "ink": "#26221C",
+    "muted": "#7A7062",
+    "line": "#E5DAC7",
+    "accent": "#B05026",
+    "accentSoft": "#F1E3D1",
+    "onAccent": "#FFFFFF"
+  },
+  "affiliateEnabled": false,
+  "archiveModeNote": "아카이브 모드 — 2027-01-02 링크 제한 해제 전까지 제휴 링크 없이 순수 아카이브 · 큐레이션으로만 운영합니다.",
+  "updatedAt": "2026-12-31",
+  "quickSearches": [
+    "무드",
+    "보풀",
+    "냄새",
+    "호텔"
+  ],
+  "categories": [
+    {
+      "id": "scent",
+      "label": "향·바디",
+      "en": "SCENT NOTE",
+      "icon": "droplet"
+    },
+    {
+      "id": "wardrobe",
+      "label": "옷장·니트",
+      "en": "WARDROBE",
+      "icon": "shirt"
+    },
+    {
+      "id": "bath",
+      "label": "욕실·청소",
+      "en": "BATH & CLEAN",
+      "icon": "bath"
+    },
+    {
+      "id": "winter",
+      "label": "겨울·살림",
+      "en": "WINTER",
+      "icon": "snow"
+    },
+    {
+      "id": "mood",
+      "label": "무드·인테리어",
+      "en": "MOOD & INTERIOR",
+      "icon": "lamp"
+    },
+    {
+      "id": "storage",
+      "label": "정리·수납",
+      "en": "STORAGE",
+      "icon": "box"
+    }
+  ],
+  "items": [
+    {
+      "id": "ep02-scent-mood",
+      "ep": "EP.02",
+      "title": "좋아하는 향끼리도 섞이면 어수선해져요",
+      "summary": "샴푸·바디·빨래향을 하나의 무드로 묶는 법 — 오늘의 무드 3갈래.",
+      "category": "scent",
+      "kind": "무드 노트",
+      "coverWord": "무드",
+      "image": "assets/covers/leessyne-ep02.jpg",
+      "keywords": [
+        "무드",
+        "살냄새",
+        "코튼·머스크",
+        "화이트티·그린",
+        "우디·앰버",
+        "빨래향",
+        "섬유유연제",
+        "바디로션",
+        "샴푸",
+        "레이어링"
+      ],
+      "tags": [
+        "향",
+        "빨래향",
+        "레이어링"
+      ],
+      "publishedAt": "2026-12-31",
+      "status": "ready",
+      "stateLabel": "제작 완료 / 링크 연결 전",
+      "detail": "좋아하는 향끼리도 섞이면 어수선해지는 이유.\n\n▸ 오늘의 무드 3갈래\nA 코튼·머스크 — 방금 빤 빨래 같은 비누 향\nB 화이트티·그린 — 달지 않고 맑은 풀잎 향\nC 우디·앰버 — 포근하게 남는 나무 향\n\n▸ 향이 뒤섞였을 땐\n① 지금 쓰는 섬유유연제 향부터 확인\n② 무향 세제·바디워시로 하루 리셋\n③ 향수 뿌린 날은 빨래 향을 한 단계 약하게"
+    },
+    {
+      "id": "knit-3year-care",
+      "ep": "NO.08",
+      "title": "겨울 니트, 3년 입는 집 관리 루틴",
+      "summary": "보풀·냄새·늘어짐, 입기 전에 1분만 챙기는 순서.",
+      "category": "wardrobe",
+      "kind": "살림 노트",
+      "coverWord": "니트",
+      "keywords": [
+        "니트",
+        "보풀",
+        "냄새",
+        "세탁",
+        "관리",
+        "겨울",
+        "옷장"
+      ],
+      "tags": [
+        "옷장",
+        "겨울"
+      ],
+      "publishedAt": "2026-12-30",
+      "status": "sample",
+      "stateLabel": "예시 / 링크 연결 전",
+      "detail": "울 니트는 자주 빨수록 빨리 낡습니다. 입기 전 털어내기 → 보풀 정리 → 환기 순서로 1분만 챙기면 3년을 입어요.\n\n※ 세부 체크리스트는 제작 후 이 카드에 연결됩니다."
+    },
+    {
+      "id": "padding-smell-30min",
+      "ep": "NO.09",
+      "title": "고깃집 다녀온 패딩, 30분 만에 냄새 빼는 순서",
+      "summary": "향으로 덮지 말고, 냄새 원인부터 환기하는 3단계.",
+      "category": "wardrobe",
+      "kind": "살림 노트",
+      "coverWord": "패딩",
+      "keywords": [
+        "패딩",
+        "냄새",
+        "고깃집",
+        "30분",
+        "환기",
+        "섬유향수"
+      ],
+      "tags": [
+        "냄새",
+        "겨울"
+      ],
+      "publishedAt": "2026-12-30",
+      "status": "sample",
+      "stateLabel": "예시 / 링크 연결 전",
+      "detail": "① 베란다 그늘에서 안팎을 뒤집어 20분 환기\n② 냄새가 남은 소매·목둘레만 스팀·브러시\n③ 마지막에 섬유향수를 겉감이 아닌 안감에 은은하게\n\n※ 정확한 제품·분사량은 발행 시 검수해 연결합니다."
+    },
+    {
+      "id": "bath-odor-3spots",
+      "ep": "NO.04",
+      "title": "청소 다 했는데, 욕실 냄새가 남는다면",
+      "summary": "손님 오기 전, 놓치기 쉬운 2곳 — 3곳만 먼저 닦으면 됩니다.",
+      "category": "bath",
+      "kind": "살림 노트",
+      "coverWord": "욕실",
+      "image": "assets/covers/leessyne-bath-odor.jpg",
+      "keywords": [
+        "욕실",
+        "냄새",
+        "청소",
+        "배수구",
+        "환풍기",
+        "욕실 냄새"
+      ],
+      "tags": [
+        "욕실",
+        "청소"
+      ],
+      "publishedAt": "2026-12-24",
+      "status": "published",
+      "stateLabel": "게시됨 · 아카이브",
+      "detail": "2026-12-24 게시. 청소를 다 했는데도 남는 욕실 냄새는 배수구·배관·환풍기처럼 눈에 안 보이는 곳에서 올라옵니다."
+    },
+    {
+      "id": "yearend-clean-4step",
+      "ep": "NO.03",
+      "title": "연말 대청소, 30분 안에 끝내는 4단계",
+      "summary": "불리기 → 닦기 → 헹구기 → 말리기 3곳 체크리스트.",
+      "category": "bath",
+      "kind": "살림 노트",
+      "coverWord": "대청소",
+      "keywords": [
+        "연말",
+        "대청소",
+        "주방",
+        "욕실",
+        "체크리스트",
+        "청소"
+      ],
+      "tags": [
+        "청소"
+      ],
+      "publishedAt": "2026-12-23",
+      "status": "published",
+      "stateLabel": "게시됨 · 아카이브",
+      "detail": "2026-12-23 게시. 주방·욕실을 먼저 불려 두고, 선반→후드→벽→바닥 순서로 닦은 뒤, 말리기 3곳을 마지막에 체크합니다."
+    },
+    {
+      "id": "boiler-freeze-check",
+      "ep": "NO.05",
+      "title": "보일러 동파 예방 체크리스트",
+      "summary": "한파 외출 전 1분, 계량기·배관·외출 모드만 확인하세요.",
+      "category": "winter",
+      "kind": "살림 노트",
+      "coverWord": "동파",
+      "keywords": [
+        "보일러",
+        "동파",
+        "한파",
+        "겨울",
+        "체크리스트",
+        "배관"
+      ],
+      "tags": [
+        "겨울"
+      ],
+      "publishedAt": "2026-12-25",
+      "status": "published",
+      "stateLabel": "게시됨 · 아카이브",
+      "detail": "2026-12-25 게시. 한파에 외출할 때는 외출 모드보다 실내 온도를 유지하는 쪽이 안전합니다. 계량기·노출 배관·보일러실 3곳을 확인하세요."
+    },
+    {
+      "id": "humidifier-citric",
+      "ep": "NO.02",
+      "title": "가습기 구연산 세척, 순서만 바꿔도 10분",
+      "summary": "가습기 안쪽 물때와 냄새를 구연산으로 한 번에 정리.",
+      "category": "bath",
+      "kind": "살림 노트",
+      "coverWord": "가습기",
+      "keywords": [
+        "가습기",
+        "구연산",
+        "세척",
+        "청소",
+        "물때"
+      ],
+      "tags": [
+        "청소",
+        "겨울"
+      ],
+      "publishedAt": "2026-12-22",
+      "status": "published",
+      "stateLabel": "게시됨 · 아카이브",
+      "detail": "2026-12-22 게시. 구연산을 물에 풀어 10분 불린 뒤 헹구는 순서만 지켜도 물때와 냄새가 함께 잡힙니다."
+    },
+    {
+      "id": "hotel-home-5min",
+      "ep": "NO.07",
+      "title": "퇴근 후 5분, 집이 호텔 같아지는 순간",
+      "summary": "조명 하나, 패브릭 하나만 바꿔도 방의 온도가 달라집니다.",
+      "category": "mood",
+      "kind": "무드 노트",
+      "coverWord": "호텔",
+      "keywords": [
+        "호텔",
+        "조명",
+        "패브릭",
+        "무드",
+        "5분",
+        "퇴근"
+      ],
+      "tags": [
+        "무드",
+        "인테리어"
+      ],
+      "publishedAt": "2026-12-29",
+      "status": "sample",
+      "stateLabel": "예시 / 링크 연결 전",
+      "detail": "호텔 방처럼 보이는 건 가구가 아니라 빛과 패브릭의 조합입니다.\n① 천장등을 끄고 간접조명만 켜기\n② 쿠션·담요 한 장을 같은 색 계열로 얹기\n③ 보이는 선을 3개만 정리하기\n\n※ 제품 후보는 발행 시 실측 후 연결합니다."
+    },
+    {
+      "id": "entryway-3spots",
+      "ep": "NO.06",
+      "title": "현관에 물건 쌓이지 않는 자리 3곳",
+      "summary": "신발·우산·장바구니가 머무는 자리를 정해 두는 법.",
+      "category": "storage",
+      "kind": "살림 노트",
+      "coverWord": "현관",
+      "keywords": [
+        "현관",
+        "수납",
+        "정리",
+        "신발",
+        "우산",
+        "동선"
+      ],
+      "tags": [
+        "수납",
+        "정리"
+      ],
+      "publishedAt": "2026-12-29",
+      "status": "sample",
+      "stateLabel": "예시 / 링크 연결 전",
+      "detail": "현관은 물건이 '잠깐' 놓이는 곳이라 금방 쌓입니다.\n① 오늘 신은 신발만 바닥에\n② 우산은 문 쪽 한 자리\n③ 장바구니는 현관 밖으로 나가는 길목에\n\n※ 세부 정리 용품은 발행 시 연결합니다."
+    },
+    {
+      "id": "window-mold-winter",
+      "ep": "NO.01",
+      "title": "창틀 곰팡이, 겨울에 생기기 전에 막는 법",
+      "summary": "결로가 맺히는 시간을 줄이는 아침 환기 3분.",
+      "category": "winter",
+      "kind": "살림 노트",
+      "coverWord": "곰팡이",
+      "keywords": [
+        "창틀",
+        "곰팡이",
+        "결로",
+        "겨울",
+        "환기"
+      ],
+      "tags": [
+        "겨울",
+        "청소"
+      ],
+      "publishedAt": "2026-12-19",
+      "status": "published",
+      "stateLabel": "게시됨 · 아카이브",
+      "detail": "2026-12-19 게시. 창틀 곰팡이는 결로가 오래 머무는 곳에서 시작됩니다. 아침에 3분 환기하고 물기를 바로 닦아내는 것만으로도 생기를 줄일 수 있어요."
+    },
+    {
+      "id": "ep01-scent-note",
+      "ep": "EP.01",
+      "title": "살냄새 향수 노트 가이드",
+      "summary": "겨울 코트·니트에서 나는 냄새, 향으로 덮지 않고 리셋하는 순서.",
+      "category": "scent",
+      "kind": "무드 노트",
+      "coverWord": "향수",
+      "keywords": [
+        "살냄새",
+        "향수",
+        "EP.01",
+        "가이드",
+        "섬유향수",
+        "코트"
+      ],
+      "tags": [
+        "향"
+      ],
+      "publishedAt": "2026-12-28",
+      "status": "sample",
+      "stateLabel": "예시 / 링크 연결 전",
+      "detail": "살냄새 향수 노트의 첫 편. 겨울 옷에서 올라오는 냄새를 향으로 덮기보다, 냄새의 원인을 먼저 정리하는 순서를 다룹니다.\n\n※ 후속 편 EP.02 「무드 3갈래」와 이어집니다."
+    }
+  ]
+}

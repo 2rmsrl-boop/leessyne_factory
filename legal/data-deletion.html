@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터 삭제 안내 · Data Deletion Instructions — LeeSSY Studio</title>
+<meta name="description" content="LeeSSY Studio Instagram 댓글→DM 자동응답 도구의 사용자 데이터 삭제 요청 방법 안내 (한국어 · English)">
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --bg:#F7F2E8; --surface:#FFFDF9; --ink:#26221C; --muted:#7A7062; --line:#E5DAC7;
+    --accent:#B05026; --accent-soft:#F1E3D1; --radius:18px;
+    --serif:"Nanum Myeongjo","Noto Serif KR",Georgia,"Times New Roman",serif;
+    --sans:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.78;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  a{color:var(--accent);text-underline-offset:3px}
+  .wrap{max-width:840px;margin:0 auto;padding:26px 20px 76px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 2px 20px;font-size:13.5px;flex-wrap:wrap}
+  .brand{font-weight:700;letter-spacing:.16em;font-size:11.5px;color:var(--accent);text-transform:uppercase}
+  .topnav{display:flex;gap:16px;flex-wrap:wrap}
+  .topnav a{color:var(--muted);text-decoration:none}
+  .topnav a[aria-current="page"]{color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:2px}
+  header.doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px 34px 30px;box-shadow:0 12px 34px rgba(38,34,28,.06)}
+  .kicker{font-size:11.5px;letter-spacing:.18em;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:12px}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(26px,4.6vw,36px);line-height:1.3;margin:0 0 4px}
+  .h1-en{font-family:var(--serif);font-size:clamp(17px,2.4vw,21px);color:var(--muted);margin:0 0 20px;font-weight:400}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 10px;font-size:12.5px;color:var(--muted);margin:0 0 22px;padding:0;list-style:none}
+  .meta li{background:var(--accent-soft);color:#6a3b20;border-radius:999px;padding:4px 12px;line-height:1.5}
+  .lede{font-size:15.5px;color:#463f35;margin:0 0 8px}
+  .lede.en{color:var(--muted);font-size:14px;margin:0}
+  main{margin-top:22px;display:grid;gap:16px}
+  section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px 24px}
+  h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-size:18px;margin:0 0 12px;line-height:1.45}
+  h2 .num{font-family:var(--serif);color:var(--accent);font-weight:700}
+  h2 .en-h{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:.01em}
+  p{margin:0 0 10px}
+  p:last-child{margin-bottom:0}
+  .en{color:var(--muted);font-size:14.2px;line-height:1.72}
+  ul,ol{margin:6px 0 10px;padding-left:22px}
+  li{margin:5px 0}
+  li .en{display:block}
+  .step{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+  .step:first-of-type{border-top:0;padding-top:2px}
+  .step .n{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;line-height:1;margin-top:3px}
+  .step h3{margin:0 0 4px;font-size:15.5px}
+  .step p{font-size:14.5px;margin-bottom:4px}
+  .step .en{font-size:13.5px}
+  .note{background:var(--accent-soft);border-radius:12px;padding:12px 16px;font-size:13.5px;color:#5c3a22;margin-top:12px}
+  .contact-box{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;margin-top:10px}
+  .contact-box .label{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:700;text-transform:uppercase}
+  .contact-box a{font-size:16px;font-weight:700}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}
+  .tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.02em;background:var(--bg)}
+  .tbl .en{display:block;font-size:12.5px}
+  code{font-size:.92em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  footer{margin-top:26px;padding:18px 6px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+  footer a{color:var(--muted)}
+  @media (max-width:560px){
+    header.doc{padding:26px 20px 22px}
+    section.card{padding:20px 18px 18px}
+    .tbl th,.tbl td{padding:8px 6px}
+  }
+  @media print{body{background:#fff}header.doc,section.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topbar" aria-label="문서 이동">
+    <span class="brand">LEESSY STUDIO · Legal</span>
+    <span class="topnav">
+      <a href="privacy-policy.html">개인정보처리방침</a>
+      <a href="data-deletion.html" aria-current="page">데이터 삭제 안내</a>
+      <a href="../">리씨네 허브</a>
+    </span>
+  </nav>
+
+  <header class="doc">
+    <div class="kicker">Data Deletion Instructions · 데이터 삭제 안내</div>
+    <h1>데이터 삭제 안내</h1>
+    <p class="h1-en" lang="en">Data Deletion Instructions — LeeSSY Studio Instagram comment-to-DM assistant</p>
+    <ul class="meta">
+      <li>시행일 Effective date: 2026-12-31</li>
+      <li>버전 Version 1.0</li>
+      <li>앱 App: LeeSSY Studio (Meta App ID 1509205441139670)</li>
+    </ul>
+    <p class="lede">이 페이지는 <strong>LeeSSY Studio</strong> 앱이 처리한 본인 관련 데이터를 삭제하는 방법을 안내합니다. 앱은 운영자가 본인 소유의 컴퓨터에서 직접 실행하는 도구로, 별도 회원 계정이나 서버 로그인이 없습니다.</p>
+    <p class="lede en" lang="en">This page explains how to request deletion of data processed by <strong>LeeSSY Studio</strong>. The App is a private tool run by the Operator on the Operator’s own computer; it has no user accounts and no server-side login.</p>
+  </header>
+
+  <main>
+
+    <section class="card" id="what-we-keep">
+      <h2><span class="num">01</span> 어떤 데이터를 보관하나요? <span class="en-h" lang="en">What Data Do We Keep?</span></h2>
+      <p>댓글에 자동 답장(DM)을 보내는 동안 중복 발송을 막기 위해, 운영자 컴퓨터의 로컬 데이터베이스에 <strong>댓글 ID의 SHA-256 해시</strong>와 처리 결과(상태·규칙 이름·시각)만 저장합니다. 댓글 원문, 사용자명, 이메일·전화번호 등은 저장하지 않습니다. 이 기록은 <strong>최대 30일</strong> 뒤 자동 삭제됩니다.</p>
+      <p class="en" lang="en">To avoid sending duplicate replies, the App keeps only a SHA-256 <strong>hash of the comment ID</strong> together with the processing result (status, rule name, timestamps) in a local database on the Operator’s computer. Comment text, usernames, email addresses and phone numbers are not stored. These records are deleted automatically after <strong>at most 30 days</strong>.</p>
+    </section>
+
+    <section class="card" id="how-to-request">
+      <h2><span class="num">02</span> 삭제 요청 방법 <span class="en-h" lang="en">How to Request Deletion</span></h2>
+
+      <div class="step">
+        <div class="n">1</div>
+        <div>
+          <h3>운영자에게 이메일 보내기 <span class="en-h" lang="en">· Email the Operator</span></h3>
+          <p>아래 이메일로 제목을 <code>Instagram Data Deletion Request</code>로 하여 보내 주세요. 본문에 <strong>인스타그램 사용자명</strong>, 댓글이나 메시지를 남긴 <strong>대략적인 날짜</strong>, <strong>계정 이름</strong>(예: <code>@visizca</code>, <code>@leessyne_fun</code>, <code>@zipbab_memo</code>, <code>@leessyne</code>)을 적어 주세요.</p>
+          <p class="en" lang="en">Email us with the subject <code>Instagram Data Deletion Request</code>. Include your <strong>Instagram username</strong>, the <strong>approximate date</strong> you commented or messaged, and the <strong>account</strong> (e.g. <code>@visizca</code>, <code>@leessyne_fun</code>, <code>@zipbab_memo</code>, <code>@leessyne</code>).</p>
+          <div class="contact-box">
+            <span class="label">Email</span>
+            <a href="mailto:leessyne@gmail.com?subject=Instagram%20Data%20Deletion%20Request">leessyne@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="n">2</div>
+        <div>
+          <h3>접수 확인 받기 <span class="en-h" lang="en">· Get a Confirmation</span></h3>
+          <p>요청을 받으면 <strong>영업일 기준 7일 이내</strong>에 접수 확인과 처리 예정일을 회신드립니다. 추가 확인이 필요한 경우에만 사용자명·날짜를 다시 여쭤봅니다.</p>
+          <p class="en" lang="en">We acknowledge your request within <strong>7 business days</strong> and confirm the expected completion date. We only ask again for your username and date if we need to verify the request.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="n">3</div>
+        <div>
+          <h3>삭제 완료 및 결과 회신 <span class="en-h" lang="en">· Deletion and Result</span></h3>
+          <p>요청일로부터 <strong>30일 이내</strong>(보통 며칠 안)에 해당 기록을 데이터베이스에서 삭제하고, 삭제 완료 사실을 이메일로 회신드립니다. 어떤 항목을 지웠는지 함께 안내합니다.</p>
+          <p class="en" lang="en">Within <strong>30 days</strong> of your request (usually within a few days) we delete the record from the database and email you to confirm what was deleted.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="disconnect">
+      <h2><span class="num">03</span> 앱 연결 해제 · 자동 삭제 <span class="en-h" lang="en">Disconnect the App · Automatic Deletion</span></h2>
+      <p>인스타그램 앱에서 <strong>설정 → 웹사이트 권한(Apps and websites)</strong>으로 들어가 <strong>LeeSSY Studio</strong> 연결을 해제하면 앱의 접근 권한이 즉시 취소됩니다. 다만 이미 저장된 해시 기록은 최대 30일 뒤 자동 삭제되므로, 즉시 삭제를 원하시면 위 1번 방법으로 이메일을 보내 주세요.</p>
+      <p class="en" lang="en">In the Instagram app, go to <strong>Settings → Apps and websites</strong> and remove <strong>LeeSSY Studio</strong>. This revokes the App’s access immediately. Any hashed records already stored are deleted automatically within 30 days; email us with the steps above if you want them removed right away.</p>
+      <p>운영자 계정에서 연결을 끊은 경우에도 동일하게, 요청하시면 즉시 삭제합니다.</p>
+      <p class="en" lang="en">The same applies if the Operator disconnects the account: records are deleted immediately upon request.</p>
+    </section>
+
+    <section class="card" id="what-is-deleted">
+      <h2><span class="num">04</span> 삭제되는 것 · 남지 않는 것 <span class="en-h" lang="en">What Is Deleted and What Remains</span></h2>
+      <table class="tbl">
+        <thead>
+          <tr><th style="width:32%">항목 <span class="en">Item</span></th><th>삭제 요청 시 <span class="en">On deletion request</span></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>댓글 ID 해시 · 처리 상태 · 규칙 이름 · 시각 <span class="en">Hashed comment ID, status, rule name, timestamps</span></td>
+            <td>즉시 삭제 (요청일로부터 30일 이내, 보통 며칠 안) <span class="en">Deleted immediately — within 30 days of the request, usually a few days</span></td>
+          </tr>
+          <tr>
+            <td>댓글 원문 · 사용자명 <span class="en">Comment text, username</span></td>
+            <td>저장하지 않음 <span class="en">Never stored in our database</span></td>
+          </tr>
+          <tr>
+            <td>이메일 · 전화번호 · 결제 정보 · 위치 <span class="en">Email, phone, payment, location</span></td>
+            <td>수집하지 않음 <span class="en">Never collected</span></td>
+          </tr>
+          <tr>
+            <td>발송된 DM 내용 <span class="en">Sent DM content</span></td>
+            <td>운영자 컴퓨터에 저장하지 않음 <span class="en">Not stored on the Operator’s computer</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>삭제가 완료된 후에는 본인을 식별할 수 있는 기록이 남지 않습니다.</p>
+      <p class="en" lang="en">After deletion, no record that identifies you remains.</p>
+    </section>
+
+    <section class="card" id="meta-data">
+      <h2><span class="num">05</span> Instagram·Meta 쪽 데이터 <span class="en-h" lang="en">Data Held by Instagram / Meta</span></h2>
+      <p>댓글·메시지 자체와 인스타그램 계정 정보는 Meta/Instagram이 보관하는 데이터로, 운영자는 이를 삭제할 수 없습니다. 해당 데이터의 삭제·열람은 Instagram 앱의 <strong>계정 센터(Accounts Center) → 내 정보 다운로드·삭제</strong> 또는 Meta 개인정보 센터(<a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">privacycenter.instagram.com/policy</a>)를 이용해 주세요.</p>
+      <p class="en" lang="en">Your comments, messages and Instagram account data are held by Meta/Instagram and cannot be deleted by the Operator. To access or delete that data, use Instagram’s <strong>Accounts Center → Your information</strong> or Meta’s Privacy Center.</p>
+    </section>
+
+    <section class="card" id="contact">
+      <h2><span class="num">06</span> 문의처 <span class="en-h" lang="en">Contact</span></h2>
+      <p>데이터 삭제에 관한 문의는 아래 이메일로 보내 주세요.</p>
+      <p class="en" lang="en">For any question about data deletion, please email us.</p>
+      <div class="contact-box">
+        <span class="label">Operator</span> LeeSSY (리씨네) · LeeSSY Studio
+        <span class="label">Email</span>
+        <a href="mailto:leessyne@gmail.com">leessyne@gmail.com</a>
+      </div>
+      <p class="note">이 페이지의 이메일 주소는 실제 운영 이메일로 교체되어야 합니다. (배포 전 <code>leessyne@gmail.com</code> 자리표시자 확인)</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>© 2026 LeeSSY · LeeSSY Studio</span>
+    <span><a href="privacy-policy.html">개인정보처리방침</a> · <a href="data-deletion.html">데이터 삭제 안내</a> · <a href="../">리씨네 허브</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
