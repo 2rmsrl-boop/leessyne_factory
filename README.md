@@ -43,7 +43,7 @@
 bio-hub/
 ├─ index.html                전체 계정 허브 디렉터리
 ├─ account.html              계정 페이지 (account.html?a=leessyne) — 같은 화면의 대체 진입점
-├─ leessyne/index.html       계정별 진입점 (→ /leessy-hub/leessyne/)
+├─ leessyne/index.html       계정별 진입점 (→ /leessyne_factory/leessyne/)
 ├─ zipsooni/index.html       ⋮ 6개 계정: leessyne · zipsooni · zipbab · oneroom · visizca · cart
 ├─ data/
 │   ├─ accounts.json         허브 카드 순서 ["leessyne", ...]
@@ -63,7 +63,7 @@ bio-hub/
 ```
 
 **모든 경로는 상대 경로**입니다. (`../assets/...`, `../data/<account>.json`)
-그래서 `https://2rmsrl-boop.github.io/leessy-hub/leessyne/` 처럼 하위 폴더 배포에서도 깨지지 않습니다.
+그래서 `https://2rmsrl-boop.github.io/leessyne_factory/leessyne/` 처럼 하위 폴더 배포에서도 깨지지 않습니다.
 
 ### 로컬에서 보기
 
@@ -217,17 +217,17 @@ python3 -m http.server 8765
 /visizca/?q=Ctrl+E                (URL 인코딩은 브라우저가 처리)
 ```
 
-검색·칩을 조작하면 주소창에도 `?q=&cat=`가 자동 반영되므로, 그 주소를 그대로 인스타 프로필/댓글 안내에 쓸 수 있습니다. (예: "프로필 링크에서 `무드` 검색하세요" → `https://2rmsrl-boop.github.io/leessy-hub/leessyne/?q=무드`)
+검색·칩을 조작하면 주소창에도 `?q=&cat=`가 자동 반영되므로, 그 주소를 그대로 인스타 프로필/댓글 안내에 쓸 수 있습니다. (예: "프로필 링크에서 `무드` 검색하세요" → `https://2rmsrl-boop.github.io/leessyne_factory/leessyne/?q=무드`)
 
 ---
 
 ## 6. GitHub Pages 0원 배포 (승인 후 실행)
 
-대상: GitHub 계정 **`@2rmsrl-boop`**, 저장소 이름 **`leessy-hub`** (Public).
+대상: GitHub 계정 **`@2rmsrl-boop`**, 저장소 이름 **`leessyne_factory`** (Public).
 
 ### 한 번만 하면 되는 설정
 
-1. GitHub → **New repository** → Repository name `leessy-hub` → **Public** → Create (README/ignore 없이 빈 저장소).
+1. GitHub → **New repository** → Repository name `leessyne_factory` → **Public** → Create (README/ignore 없이 빈 저장소).
 2. 이 폴더에서 최초 push:
 
 ```bash
@@ -235,24 +235,24 @@ cd work/bio-hub
 git init -b main
 git add .
 git commit -m "feat: Leessy Hub 프로필 링크 허브 v1"
-git remote add origin https://github.com/2rmsrl-boop/leessy-hub.git
+git remote add origin https://github.com/2rmsrl-boop/leessyne_factory.git
 git push -u origin main
 ```
 
-> `gh`가 `@2rmsrl-boop`로 로그인돼 있으면 `gh repo create 2rmsrl-boop/leessy-hub --public --source=. --push` 한 줄로도 됩니다. (현재 시안 단계에서는 저장소 생성·push 보류 — 배포 승인 후 진행)
+> `gh`가 `@2rmsrl-boop`로 로그인돼 있으면 `gh repo create 2rmsrl-boop/leessyne_factory --public --source=. --push` 한 줄로도 됩니다. (현재 시안 단계에서는 저장소 생성·push 보류 — 배포 승인 후 진행)
 
 3. 저장소 → **Settings → Pages** → Source: **Deploy from a branch** → Branch: `main` / `/ (root)` → **Save**.
 4. 1~2분 뒤 아래 주소가 열립니다.
 
 | 용도 | URL |
 | --- | --- |
-| 전체 허브 | `https://2rmsrl-boop.github.io/leessy-hub/` |
-| `@leessyne` | `https://2rmsrl-boop.github.io/leessy-hub/leessyne/` |
-| `@zipsooni_note` | `https://2rmsrl-boop.github.io/leessy-hub/zipsooni/` |
-| `@zipbab_memo` | `https://2rmsrl-boop.github.io/leessy-hub/zipbab/` |
-| `@oneroom_honey` | `https://2rmsrl-boop.github.io/leessy-hub/oneroom/` |
-| `@visizca` | `https://2rmsrl-boop.github.io/leessy-hub/visizca/` |
-| `@cart_yojung` | `https://2rmsrl-boop.github.io/leessy-hub/cart/` |
+| 전체 허브 | `https://2rmsrl-boop.github.io/leessyne_factory/` |
+| `@leessyne` | `https://2rmsrl-boop.github.io/leessyne_factory/leessyne/` |
+| `@zipsooni_note` | `https://2rmsrl-boop.github.io/leessyne_factory/zipsooni/` |
+| `@zipbab_memo` | `https://2rmsrl-boop.github.io/leessyne_factory/zipbab/` |
+| `@oneroom_honey` | `https://2rmsrl-boop.github.io/leessyne_factory/oneroom/` |
+| `@visizca` | `https://2rmsrl-boop.github.io/leessyne_factory/visizca/` |
+| `@cart_yojung` | `https://2rmsrl-boop.github.io/leessyne_factory/cart/` |
 
 5. 각 인스타그램 프로필 → 링크에 해당 계정 주소를 넣습니다.
 
@@ -267,9 +267,9 @@ git add data/<account>.json && git commit -m "content(<account>): EP.03 추가" 
 
 ### 대안 — Cloudflare Pages (역시 0원)
 
-1. Cloudflare 대시보드 → Workers & Pages → **Create → Pages → Connect to Git** → `leessy-hub` 선택.
+1. Cloudflare 대시보드 → Workers & Pages → **Create → Pages → Connect to Git** → `leessyne_factory` 선택.
 2. Framework preset **None**, Build command **비움**, Build output directory **`/`**.
-3. 배포 → `https://leessy-hub.pages.dev/...`.
+3. 배포 → `https://leessyne_factory.pages.dev/...`.
 
 ### 커스텀 도메인(선택)
 
@@ -293,7 +293,7 @@ python3 tools/qa_shots.py   # Playwright Chromium 필요
 
 ## 8. 시안 단계에서 남은 것 (배포 승인 후)
 
-- [ ] GitHub `2rmsrl-boop/leessy-hub` 저장소 생성 + 첫 push + Pages 활성화
+- [ ] GitHub `2rmsrl-boop/leessyne_factory` 저장소 생성 + 첫 push + Pages 활성화
 - [ ] 각 계정 `data/*.json`의 `url`·`stateLabel`을 실제 게시물/상품 링크로 갱신
 - [ ] `leessyne`은 2027-01-02 제한 해제 확인 후 `affiliateEnabled: true` 전환 검토
 - [ ] 실사용 커버 이미지 추가 (현재 5장 — 나머지는 타이포 표지 자동 생성)
