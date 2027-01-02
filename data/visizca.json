@@ -5,7 +5,11 @@
   "name": "비지스카 · 일잘러의 엑셀·한글",
   "kicker": "VISIZCA — WORK SMART",
   "tagline": "퇴근을 앞당기는 엑셀·한글 1분 팁. 실습파일과 템플릿까지 한 곳에.",
-  "moodBadges": ["직장인 엑셀·한글", "1분 팁", "실습파일 · 템플릿"],
+  "moodBadges": [
+    "직장인 엑셀·한글",
+    "1분 팁",
+    "실습파일 · 템플릿"
+  ],
   "theme": {
     "display": "sans",
     "bg": "#F3F5F6",
@@ -15,17 +19,44 @@
     "line": "#DCE2E6",
     "accent": "#0B5D3B",
     "accentSoft": "#E1EEE7",
-    "onAccent": "#FFFFFF"
+    "onAccent": "#FFFFFF",
+    "cta": "#1D4ED8",
+    "onCta": "#FFFFFF"
   },
   "affiliateEnabled": false,
   "disclosureNote": "실습파일은 무료로, 템플릿은 판매 페이지(크몽)로 연결됩니다. 현재는 링크 연결 전 시안입니다.",
   "updatedAt": "2027-01-02",
-  "quickSearches": ["Ctrl+E", "TEXTBEFORE", "체크박스"],
+  "quickSearches": [
+    "TEXTSPLIT",
+    "VSTACK",
+    "PIVOTBY",
+    "엑셀 3종 팩"
+  ],
   "categories": [
-    { "id": "excel", "label": "엑셀", "en": "EXCEL", "icon": "grid" },
-    { "id": "hangul", "label": "한글", "en": "HANGUL", "icon": "doc" },
-    { "id": "practice", "label": "실습파일", "en": "PRACTICE FILE", "icon": "box" },
-    { "id": "template", "label": "템플릿", "en": "TEMPLATE", "icon": "tag" }
+    {
+      "id": "excel",
+      "label": "엑셀",
+      "en": "EXCEL",
+      "icon": "grid"
+    },
+    {
+      "id": "hangul",
+      "label": "한글",
+      "en": "HANGUL",
+      "icon": "doc"
+    },
+    {
+      "id": "practice",
+      "label": "실습파일",
+      "en": "PRACTICE FILE",
+      "icon": "box"
+    },
+    {
+      "id": "template",
+      "label": "템플릿",
+      "en": "TEMPLATE",
+      "icon": "tag"
+    }
   ],
   "items": [
     {
@@ -36,14 +67,71 @@
       "category": "template",
       "kind": "유료 엑셀 팩",
       "coverWord": "엑셀 3종",
-      "keywords": ["엑셀3종팩", "엑셀 3종 팩", "VSTACK", "TEXTSPLIT", "PIVOTBY", "월간보고서", "매출집계", "데이터 정제", "업무 자동화", "템플릿"],
-      "tags": ["엑셀", "템플릿"],
+      "keywords": [
+        "엑셀3종팩",
+        "엑셀 3종 팩",
+        "VSTACK",
+        "TEXTSPLIT",
+        "PIVOTBY",
+        "월간보고서",
+        "매출집계",
+        "데이터 정제",
+        "업무 자동화",
+        "템플릿"
+      ],
+      "tags": [
+        "엑셀",
+        "템플릿"
+      ],
       "publishedAt": "2027-01-02",
       "status": "published",
       "stateLabel": "판매 중 · ₩19,000",
       "url": "https://visizca.gumroad.com/l/excel-pack-3",
       "ctaLabel": "유료 팩 자세히 보기",
-      "detail": "직장인 실무 자동화 엑셀 3종 팩 · ₩19,000 (Gumroad)\n① VSTACK 월간보고서 통합 자동화\n② TEXTSPLIT 비정형 데이터 정제 자동화\n③ PIVOTBY 매출 집계 원클릭 대시보드\n\nExcel 365 전용 함수(VSTACK·TEXTSPLIT·PIVOTBY)는 복사용 수식 가이드로 수록되어 있고, 실제 계산은 Excel 2007+·Google Sheets·LibreOffice에서도 되는 호환 수식으로 되어 있습니다.\n※ 검증: LibreOffice Calc 26.8.4.1 실재계산·값 검산 101/101 통과. Excel 365 실기에서는 미실행 — 구매 전 참고해 주세요."
+      "detail": "VSTACK·TEXTSPLIT·PIVOTBY로 반복 업무를 줄이는 직장인 실무 자동화 엑셀 3종 팩(₩19,000)입니다. 3종 XLSX와 대시보드 미리보기 PNG 3장, Excel 365 전용 함수 복사용 수식 가이드가 함께 들어 있습니다.",
+      "ctaNote": "₩19,000 · Gumroad 결제 페이지로 이동합니다",
+      "badges": [
+        "유료 ₩19,000",
+        "엑셀 3종",
+        "Excel 365 수식 가이드",
+        "2027.01.02"
+      ],
+      "audience": [
+        "매달 월간보고서를 시트별로 복붙해 합치는 분",
+        "한 칸에 뭉친 이름·주소·품목 데이터를 나눠야 하는 분",
+        "피벗 테이블을 새로 만들지 않고 매출을 자동 집계하고 싶은 분",
+        "엑셀 365 신기능을 실무 파일에 바로 적용해 보고 싶은 분"
+      ],
+      "contents": [
+        {
+          "label": "① VSTACK — 월간보고서 통합 자동화",
+          "text": "월별 시트를 표(Ctrl+T)로 만들고 =VSTACK(1월, 2월, 3월) 한 줄로 쌓아 합치는 방식. 표 이름을 참조하면 원본에 행이 추가돼도 범위를 다시 잡지 않아도 됩니다."
+        },
+        {
+          "label": "② TEXTSPLIT — 비정형 데이터 정제 자동화",
+          "text": "쉼표·구분자로 한 칸에 붙어 온 이름·주소·품목을 여러 열로 나누고 TRIM으로 공백을 정리합니다."
+        },
+        {
+          "label": "③ PIVOTBY — 매출 집계 원클릭 대시보드",
+          "text": "피벗 테이블을 새로 만들지 않고 수식으로 그룹별 합계를 내는 매출 대시보드."
+        },
+        {
+          "label": "구성",
+          "text": "3종 XLSX + 대시보드 미리보기 PNG 3장 + Excel 365 전용 함수(VSTACK·TEXTSPLIT·PIVOTBY) 복사용 수식 가이드."
+        }
+      ],
+      "steps": [
+        "아래 버튼으로 Gumroad의 「직장인 실무 자동화 엑셀 3종 팩」 페이지에서 결제합니다. (₩19,000)",
+        "내려받은 3종 XLSX 중 내 업무와 맞는 파일을 엽니다.",
+        "대시보드 시트로 결과를 먼저 확인하고, 내 데이터를 붙여 넣어 값을 바꿔 봅니다.",
+        "Excel 365 전용 함수는 함께 들어 있는 복사용 수식 가이드를 참고해 적용합니다."
+      ],
+      "notes": [
+        "실제 계산은 Excel 2007+ · Google Sheets · LibreOffice에서도 되는 호환 수식으로 되어 있습니다.",
+        "검증: LibreOffice Calc 26.8.4.1 실제 계산·값 검산 101/101 통과, 수식 오류 0.",
+        "Excel 365 실기에서는 미실행 — 구매 전 참고해 주세요.",
+        "VSTACK·TEXTSPLIT·PIVOTBY는 Excel 365(최신) 전용 함수입니다. 구버전 Excel에서는 복사용 수식 가이드의 호환 수식을 사용합니다."
+      ]
     },
     {
       "id": "textsplit-name-split",
@@ -53,14 +141,55 @@
       "category": "excel",
       "kind": "1분 팁",
       "coverWord": "TEXTSPLIT",
-      "keywords": ["TEXTSPLIT", "TEXTBEFORE", "TRIM", "나누기", "이름", "릴스", "수식"],
-      "tags": ["엑셀", "릴스"],
+      "keywords": [
+        "TEXTSPLIT",
+        "TEXTBEFORE",
+        "TRIM",
+        "나누기",
+        "이름",
+        "릴스",
+        "수식"
+      ],
+      "tags": [
+        "엑셀",
+        "릴스"
+      ],
       "publishedAt": "2027-01-01",
       "status": "published",
       "stateLabel": "게시됨 · 원문 링크",
       "url": "https://www.instagram.com/reel/DhonQVHzZRG/",
       "ctaLabel": "게시물 보기",
-      "detail": "=TRIM(TEXTSPLIT(A2,\",\")) 로 한 칸에 붙은 이름을 여러 열로 나누는 30초 릴스.\n※ 2027-01-01 게시 · 원문 링크 연결."
+      "detail": "=TRIM(TEXTSPLIT(A2,\",\")) 수식 하나로 한 칸에 붙어 있는 이름을 쉼표 기준 여러 열로 나누는 30초 릴스입니다.",
+      "ctaNote": "Instagram @visizca 릴스로 이동합니다 (30초)",
+      "badges": [
+        "무료 릴스",
+        "Excel 365 TEXTSPLIT",
+        "2027.01.01"
+      ],
+      "audience": [
+        "이름·주소·부서가 한 칸에 붙어 있어 나눠야 하는 분",
+        "LEFT·FIND·MID를 겹쳐 쓰던 수식을 한 줄로 줄이고 싶은 분",
+        "TEXTSPLIT을 처음 써 보는 분"
+      ],
+      "contents": [
+        {
+          "label": "예시 수식",
+          "text": "=TRIM(TEXTSPLIT(A2,\",\")) — A2의 텍스트를 쉼표(,) 기준으로 가로로 나누고, 각 조각의 앞뒤 공백은 TRIM이 정리합니다."
+        },
+        {
+          "label": "릴스에서 다룬 장면",
+          "text": "한 칸에 '김철수,영업팀,서울'처럼 붙어 있는 값을 여러 열로 나누는 30초 시연."
+        }
+      ],
+      "steps": [
+        "결과가 퍼질 빈 열을 넉넉히 비워 둡니다. TEXTSPLIT 결과는 오른쪽 여러 열로 채워집니다.",
+        "첫 데이터가 있는 A2 옆 셀에 =TRIM(TEXTSPLIT(A2,\",\")) 를 입력합니다.",
+        "아래로 채우면 나머지 행도 같은 규칙으로 나뉩니다."
+      ],
+      "notes": [
+        "TEXTSPLIT은 Microsoft 365·최신 Excel에서 쓸 수 있는 함수입니다. 구버전에서는 LEFT/FIND 조합으로 대체합니다.",
+        "2027-01-01 게시 · Instagram @visizca 릴스."
+      ]
     },
     {
       "id": "vstack-merge-sheets",
@@ -70,12 +199,58 @@
       "category": "excel",
       "kind": "1분 팁",
       "coverWord": "VSTACK",
-      "keywords": ["VSTACK", "시트 합치기", "Ctrl+T", "표", "릴스", "합치기"],
-      "tags": ["엑셀", "릴스"],
+      "keywords": [
+        "VSTACK",
+        "시트 합치기",
+        "Ctrl+T",
+        "표",
+        "릴스",
+        "합치기"
+      ],
+      "tags": [
+        "엑셀",
+        "릴스"
+      ],
       "publishedAt": "2026-12-29",
       "status": "published",
       "stateLabel": "게시됨 · 링크 연결 전",
-      "detail": "A2:D50 같은 고정 범위 대신 Ctrl+T 표(JanSales·FebSales·MarSales)를 만들어 =VSTACK(JanSales, FebSales, MarSales) 로 합치는 방법.\n※ 2026-12-29 08:48 게시 · 13:09 기준 113뷰."
+      "detail": "A2:D50 같은 고정 범위 대신 Ctrl+T 표(JanSales·FebSales·MarSales)를 만들어 =VSTACK(JanSales, FebSales, MarSales) 한 줄로 여러 시트를 한 번에 쌓는 방법입니다.",
+      "ctaLabel": "자세히 보기",
+      "moreQuery": "VSTACK",
+      "badges": [
+        "무료 릴스",
+        "2026.12.29 게시",
+        "113뷰"
+      ],
+      "audience": [
+        "매달 시트를 복붙해서 하나로 합치고 있는 분",
+        "원본 행이 추가될 때마다 범위를 다시 잡는 게 번거로운 분",
+        "VSTACK을 실무 표에 바로 써 보고 싶은 분"
+      ],
+      "contents": [
+        {
+          "label": "왜 Ctrl+T 표인가요",
+          "text": "A2:D50처럼 고정 범위를 쓰면 원본에 행이 추가돼도 자동으로 늘지 않습니다. 각 월 시트를 표(JanSales · FebSales · MarSales)로 만들고 같은 열 순서로 맞추면 표 이름만으로 합칠 수 있어요."
+        },
+        {
+          "label": "핵심 수식",
+          "text": "=VSTACK(JanSales, FebSales, MarSales)"
+        },
+        {
+          "label": "준비물",
+          "text": "월별 시트 3개, 각 시트에 Ctrl+T로 만든 표(이름 JanSales·FebSales·MarSales), 열 순서 통일."
+        }
+      ],
+      "steps": [
+        "월별 시트에서 데이터 범위를 고르고 Ctrl+T로 표를 만든 뒤 이름을 JanSales·FebSales·MarSales로 지정합니다.",
+        "세 표의 열 순서를 똑같이 맞춥니다.",
+        "빈 시트의 A2에 =VSTACK(JanSales, FebSales, MarSales) 를 입력하면 세 표가 한 번에 쌓입니다.",
+        "원본 표에 행을 추가하면 합쳐진 결과도 함께 늘어납니다."
+      ],
+      "notes": [
+        "VSTACK은 Microsoft 365·최신 Excel에서 쓸 수 있는 함수입니다. 구버전 Excel에서는 시트를 직접 복붙해 합쳐야 합니다.",
+        "2026-12-29 08:48 게시 · 13:09 기준 113뷰 · 원문 링크는 아직 연결되지 않았습니다."
+      ]
     },
     {
       "id": "pivotby-auto-summary",
@@ -85,8 +260,18 @@
       "category": "excel",
       "kind": "1분 팁",
       "coverWord": "PIVOTBY",
-      "keywords": ["PIVOTBY", "피벗", "집계", "Microsoft 365", "릴스", "그룹별 합계"],
-      "tags": ["엑셀", "릴스"],
+      "keywords": [
+        "PIVOTBY",
+        "피벗",
+        "집계",
+        "Microsoft 365",
+        "릴스",
+        "그룹별 합계"
+      ],
+      "tags": [
+        "엑셀",
+        "릴스"
+      ],
       "publishedAt": "2026-12-29",
       "status": "ready",
       "stateLabel": "게시 대기 / 링크 연결 전",
@@ -100,14 +285,53 @@
       "category": "excel",
       "kind": "1분 팁",
       "coverWord": "병합",
-      "keywords": ["셀 병합", "가운데 맞춤", "병합", "엑셀", "필터", "정렬"],
-      "tags": ["엑셀"],
+      "keywords": [
+        "셀 병합",
+        "가운데 맞춤",
+        "병합",
+        "엑셀",
+        "필터",
+        "정렬"
+      ],
+      "tags": [
+        "엑셀"
+      ],
       "publishedAt": "2026-12-26",
       "status": "published",
       "stateLabel": "게시됨 · 원문 링크",
       "url": "https://www.instagram.com/p/DhZmO4MDED2/",
       "ctaLabel": "게시물 보기",
-      "detail": "셀 병합은 필터·정렬·복사를 망가뜨립니다. 대신 '가운데 맞춤'으로 제목을 얹으면 표는 그대로 살아 있습니다.\n※ 2026-12-26 14:29 게시된 @visizca 첫 파일럿."
+      "detail": "셀 병합은 필터·정렬·복사를 망가뜨립니다. 제목을 한 줄로 펼쳐 보이고 싶다면 병합 대신 '가운데 맞춤'을 쓰면 표는 그대로 살아 있습니다.",
+      "ctaNote": "Instagram @visizca 게시물로 이동합니다",
+      "badges": [
+        "무료 팁",
+        "2026.12.26 게시",
+        "@visizca 첫 파일럿"
+      ],
+      "audience": [
+        "제목 셀을 예쁘게 만들려고 셀 병합을 쓰는 분",
+        "병합한 표에서 필터·정렬이 깨져 본 경험이 있는 분",
+        "공유할 표가 자주 망가지는 분"
+      ],
+      "contents": [
+        {
+          "label": "셀 병합의 문제",
+          "text": "병합된 셀은 필터·정렬·복사가 깨지고, 나중에 표를 다시 손볼 때 풀어야 할 일이 생깁니다."
+        },
+        {
+          "label": "대안",
+          "text": "병합 대신 '가운데 맞춤'으로 제목을 얹으면 데이터는 행마다 그대로 남고 표 기능도 살아 있습니다."
+        }
+      ],
+      "steps": [
+        "제목을 넣을 셀 범위를 선택합니다.",
+        "셀 병합 대신 '가운데 맞춤'을 적용합니다.",
+        "필터·정렬을 다시 걸어 표가 그대로 동작하는지 확인합니다."
+      ],
+      "notes": [
+        "2026-12-26 14:29 게시된 @visizca 첫 파일럿 릴스입니다.",
+        "셀 병합은 요약·제목용으로만 쓰고, 데이터 표에는 쓰지 않는 게 안전합니다."
+      ]
     },
     {
       "id": "ctrl-e-flash-fill",
@@ -117,8 +341,17 @@
       "category": "excel",
       "kind": "1분 팁",
       "coverWord": "Ctrl+E",
-      "keywords": ["Ctrl+E", "빠른 채우기", "단축키", "자동 채우기", "Flash Fill"],
-      "tags": ["엑셀", "단축키"],
+      "keywords": [
+        "Ctrl+E",
+        "빠른 채우기",
+        "단축키",
+        "자동 채우기",
+        "Flash Fill"
+      ],
+      "tags": [
+        "엑셀",
+        "단축키"
+      ],
       "publishedAt": "2026-12-28",
       "status": "sample",
       "stateLabel": "예시 / 링크 연결 전",
@@ -132,8 +365,17 @@
       "category": "excel",
       "kind": "1분 팁",
       "coverWord": "TEXTBEFORE",
-      "keywords": ["TEXTBEFORE", "주소", "동", "텍스트", "추출", "수식"],
-      "tags": ["엑셀"],
+      "keywords": [
+        "TEXTBEFORE",
+        "주소",
+        "동",
+        "텍스트",
+        "추출",
+        "수식"
+      ],
+      "tags": [
+        "엑셀"
+      ],
       "publishedAt": "2026-12-28",
       "status": "sample",
       "stateLabel": "예시 / 링크 연결 전",
@@ -147,8 +389,17 @@
       "category": "excel",
       "kind": "1분 팁",
       "coverWord": "체크박스",
-      "keywords": ["체크박스", "할 일", "목록", "☑", "조건부 서식", "TODO"],
-      "tags": ["엑셀"],
+      "keywords": [
+        "체크박스",
+        "할 일",
+        "목록",
+        "☑",
+        "조건부 서식",
+        "TODO"
+      ],
+      "tags": [
+        "엑셀"
+      ],
       "publishedAt": "2026-12-27",
       "status": "sample",
       "stateLabel": "예시 / 링크 연결 전",
@@ -162,8 +413,17 @@
       "category": "hangul",
       "kind": "1분 팁",
       "coverWord": "한글 표",
-      "keywords": ["한글", "표", "테두리", "칸 합치기", "HWP", "셀"],
-      "tags": ["한글"],
+      "keywords": [
+        "한글",
+        "표",
+        "테두리",
+        "칸 합치기",
+        "HWP",
+        "셀"
+      ],
+      "tags": [
+        "한글"
+      ],
       "publishedAt": "2026-12-27",
       "status": "sample",
       "stateLabel": "예시 / 링크 연결 전",
@@ -177,8 +437,17 @@
       "category": "practice",
       "kind": "무료 실습파일",
       "coverWord": "실습파일",
-      "keywords": ["실습파일", "월별", "결산", "다운로드", "무료", "합계"],
-      "tags": ["실습파일"],
+      "keywords": [
+        "실습파일",
+        "월별",
+        "결산",
+        "다운로드",
+        "무료",
+        "합계"
+      ],
+      "tags": [
+        "실습파일"
+      ],
       "publishedAt": "2026-12-26",
       "status": "sample",
       "stateLabel": "예시 / 링크 연결 전",
@@ -192,8 +461,17 @@
       "category": "template",
       "kind": "크몽 템플릿",
       "coverWord": "템플릿",
-      "keywords": ["가계부", "카드값", "템플릿", "크몽", "엑셀", "자동 집계"],
-      "tags": ["템플릿"],
+      "keywords": [
+        "가계부",
+        "카드값",
+        "템플릿",
+        "크몽",
+        "엑셀",
+        "자동 집계"
+      ],
+      "tags": [
+        "템플릿"
+      ],
       "publishedAt": "2026-12-25",
       "status": "sample",
       "stateLabel": "예시 / 링크 연결 전",

@@ -76,7 +76,15 @@
     hair: '<path d="M5 7c3-2.5 5 2.5 8 0s5-2.5 6 0"/><path d="M5 12c3-2.5 5 2.5 8 0s5-2.5 6 0"/><path d="M5 17c3-2.5 5 2.5 8 0s5-2.5 6 0"/>',
     cart: '<circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/><path d="M3.5 5h2.2l2 10.5h9.6l1.7-7.5H6.3"/>',
     search: '<circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/>',
-    close: '<path d="M5 5l14 14M19 5 4.9 19"/>'
+    close: '<path d="M5 5l14 14M19 5 4.9 19"/>',
+    check: '<path d="m5 12.6 4.3 4.3L19 7.2"/>',
+    list: '<path d="M9 6.5h10.5M9 12h10.5M9 17.5h10.5"/><circle cx="4.7" cy="6.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.7" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.7" cy="17.5" r="1.1" fill="currentColor" stroke="none"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5.2"/><circle cx="12" cy="7.9" r="1" fill="currentColor" stroke="none"/>',
+    download: '<path d="M12 4v10.5"/><path d="m7.8 10.7 4.2 4.2 4.2-4.2"/><path d="M5 19.5h14"/>',
+    external: '<path d="M8.5 15.5 15.5 8.5"/><path d="M9.5 8.5h6v6"/>',
+    arrowRight: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+    heart: '<path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z"/>',
+    layers: '<path d="m12 4 8 4-8 4-8-4 8-4Z"/><path d="m4 12 8 4 8-4"/><path d="m4 16 8 4 8-4"/>'
   };
   function icon(name, cls) {
     var p = ICONS[name] || ICONS.sparkle;
@@ -89,7 +97,8 @@
     var el = onRoot || document.documentElement;
     var map = {
       bg: '--bg', surface: '--surface', ink: '--ink', muted: '--muted', line: '--line',
-      accent: '--accent', accentSoft: '--accent-soft', onAccent: '--on-accent'
+      accent: '--accent', accentSoft: '--accent-soft', onAccent: '--on-accent',
+      cta: '--cta', onCta: '--on-cta'
     };
     Object.keys(map).forEach(function (k) {
       if (t[k]) el.style.setProperty(map[k], t[k]);
@@ -381,8 +390,17 @@
         '</div>';
 
       var cta = it.url
-        ? '<a class="cta cta--accent" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer' + (it.affiliate ? ' sponsored nofollow' : '') + '">' + esc(it.ctaLabel || '게시물 보기') + '<span>↗</span></a>'
-        : '<button type="button" class="cta" data-open="' + esc(it.id) + '">' + esc(it.ctaLabel || '자세히') + '<span>→</span></button>';
+        ? '<a class="btn btn--primary btn--block card__cta" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer' + (it.affiliate ? ' sponsored nofollow' : '') + '"><span class="btn__label">' + esc(it.ctaLabel || '게시물 보기') + '</span>' + icon(isPdfUrl(it.url) ? 'download' : 'external', 'btn__ico') + '</a>'
+        : '<button type="button" class="btn btn--primary btn--block card__cta" data-open="' + esc(it.id) + '"><span class="btn__label">' + esc(it.ctaLabel || '자세히 보기') + '</span>' + icon('arrowRight', 'btn__ico') + '</button>';
+
+      var flags = (it.badges && it.badges.length)
+        ? '<ul class="card__flags" aria-label="핵심 정보">' + it.badges.slice(0, 3).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>'
+        : '';
+
+      // 외부 링크가 있는 카드도 상세 내용을 볼 수 있게 '자세히 보기' 진입점을 함께 둔다.
+      var more = it.url
+        ? '<button type="button" class="card__more" data-open="' + esc(it.id) + '">자세히 보기' + icon('arrowRight') + '</button>'
+        : '';
 
       return '<article class="card" data-id="' + esc(it.id) + '">' +
         cover +
@@ -391,8 +409,12 @@
           '<h3 class="card__title' + (serif ? '' : ' card__title--sans') + '">' + esc(it.title) + '</h3>' +
           (it.summary ? '<p class="card__summary">' + esc(it.summary) + '</p>' : '') +
           (it.productName ? '<p class="card__product"><span>제품</span>' + esc(it.productName) + '</p>' : '') +
+          flags +
           '<div class="card__foot">' +
-            '<span class="state"><i class="state__dot"></i>' + esc(it.stateLabel || '예시 / 링크 연결 전') + '</span>' +
+            '<div class="card__footrow">' +
+              '<span class="state"><i class="state__dot"></i>' + esc(it.stateLabel || '예시 / 링크 연결 전') + '</span>' +
+              more +
+            '</div>' +
             cta +
           '</div>' +
         '</div>' +
@@ -424,11 +446,18 @@
         render();
       });
     });
+    function doMore(term) {
+      state.cat = '';
+      state.q = term || '';
+      qEl.value = state.q;
+      render();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, 0); }
+    }
     listEl.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-open]');
       if (!btn) return;
       var it = P.items.filter(function (x) { return x.id === btn.dataset.open; })[0];
-      if (it) openSheet(it);
+      if (it) openSheet(it, doMore);
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeSheet();
@@ -444,44 +473,115 @@
     }
   }
 
-  /* ---------- detail sheet ---------- */
+  /* ---------- detail sheet (v3 · mini landing page) ---------- */
   var sheetRoot = null;
-  function openSheet(it) {
+
+  function isPdfUrl(u) { return /\.pdf(\?|#|$)/i.test(String(u || '')); }
+
+  function primaryBtnHTML(it, extraCls) {
+    var cls = 'btn btn--primary btn--xl btn--block' + (extraCls ? ' ' + extraCls : '');
+    if (it.url) {
+      return '<a class="' + cls + '" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer' + (it.affiliate ? ' sponsored nofollow' : '') + '">' +
+        '<span class="btn__label">' + esc(it.ctaLabel || '게시물 보기') + '</span>' +
+        icon(isPdfUrl(it.url) ? 'download' : 'external', 'btn__ico') + '</a>';
+    }
+    var term = String(it.moreQuery || (it.keywords && it.keywords[0]) || '').trim();
+    if (term) {
+      return '<button type="button" class="' + cls + '" data-more="' + esc(term) + '">' +
+        '<span class="btn__label">같은 주제 더 보기</span>' + icon('arrowRight', 'btn__ico') + '</button>';
+    }
+    return '<button type="button" class="' + cls + '" data-close>' +
+      '<span class="btn__label">목록으로 돌아가기</span>' + icon('arrowRight', 'btn__ico') + '</button>';
+  }
+
+  function sectionHTML(title, iconName, body, mod) {
+    return '<section class="dsec' + (mod ? ' dsec--' + mod : '') + '">' +
+      '<h3 class="dsec__title"><span class="dsec__ico">' + icon(iconName) + '</span>' + esc(title) + '</h3>' +
+      body + '</section>';
+  }
+
+  function openSheet(it, moreHandler) {
     sheetRoot = document.getElementById('sheet-root');
-    var c = it._cat;
-    var actions = it.url
-      ? '<a class="cta cta--accent" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer' + (it.affiliate ? ' sponsored nofollow' : '') + '">' + esc(it.ctaLabel || '게시물 보기') + '<span>↗</span></a>'
-      : '<button type="button" class="cta" aria-disabled="true">링크 연결 전 <span>·</span></button>';
+    var c = it._cat || { label: '', en: '' };
+
+    /* --- 구조화 상세 섹션 (데이터에 있을 때만) --- */
+    var sections = '';
+    if (it.audience && it.audience.length) {
+      sections += sectionHTML('이런 분께 딱 좋아요', 'heart',
+        '<ul class="checklist">' + it.audience.map(function (t) {
+          return '<li><span class="checklist__mark">' + icon('check') + '</span><span>' + esc(t) + '</span></li>';
+        }).join('') + '</ul>', 'audience');
+    }
+    if (it.contents && it.contents.length) {
+      sections += sectionHTML('안에 담긴 내용', 'layers',
+        '<ul class="clist">' + it.contents.map(function (row) {
+          if (typeof row === 'string') row = { text: row };
+          return '<li class="clist__item">' +
+            (row.label ? '<p class="clist__label">' + esc(row.label) + '</p>' : '') +
+            (row.text ? '<p class="clist__text">' + esc(row.text) + '</p>' : '') + '</li>';
+        }).join('') + '</ul>', 'contents');
+    }
+    if (it.steps && it.steps.length) {
+      sections += sectionHTML('바로 쓰는 방법', 'arrowRight',
+        '<ol class="steplist">' + it.steps.map(function (t, i) {
+          return '<li><span class="steplist__no">' + (i + 1) + '</span><p class="steplist__text">' + esc(t) + '</p></li>';
+        }).join('') + '</ol>', 'steps');
+    }
+    if (it.notes && it.notes.length) {
+      sections += sectionHTML('안내 사항', 'info',
+        '<ul class="notelist">' + it.notes.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>', 'notes');
+    }
+
+    var badges = (it.badges && it.badges.length)
+      ? '<ul class="sheet__badges">' + it.badges.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '';
+
+    var topCta = it.url
+      ? '<div class="sheet__cta-top">' + primaryBtnHTML(it, '') +
+        (it.ctaNote ? '<p class="sheet__ctanote">' + esc(it.ctaNote) + '</p>' : '') + '</div>'
+      : '';
+
+    var eyebrow = [ (c.en || c.label || ''), (it.kind || '') ].filter(Boolean).join(' · ');
 
     sheetRoot.innerHTML =
       '<div class="sheet-backdrop" data-close></div>' +
       '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">' +
-        '<div class="sheet__grab"></div>' +
         '<div class="sheet__head">' +
-          '<div class="card__meta" style="margin:0">' +
-            (it._new ? '<span class="new">NEW</span>' : '') +
-            (it.ep ? '<span class="ep">' + esc(it.ep) + '</span>' : '') +
-            (it.kind ? '<span class="card__kind">' + esc(it.kind) + '</span>' : '') +
-            (c.label ? '<span class="card__kind">' + esc(c.label) + '</span>' : '') +
+          '<div class="sheet__grab"></div>' +
+          '<div class="sheet__headrow">' +
+            '<span class="sheet__eyebrow">' + esc(eyebrow) + '</span>' +
+            '<button type="button" class="sheet__close" data-close aria-label="닫기">' + icon('close') + '</button>' +
           '</div>' +
-          '<button type="button" class="sheet__close" data-close aria-label="닫기">' + icon('close') + '</button>' +
         '</div>' +
-        '<h2 class="sheet__title" id="sheet-title">' + esc(it.title) + '</h2>' +
-        (it.summary ? '<p class="sheet__summary">' + esc(it.summary) + '</p>' : '') +
-        (it.productName ? '<p class="card__product"><span>제품</span>' + esc(it.productName) + '</p>' : '') +
-        (it.detail ? '<p class="sheet__detail">' + esc(it.detail) + '</p>' : '') +
-        (it.keywords && it.keywords.length
-          ? '<ul class="sheet__tags">' + it.keywords.map(function (k) { return '<li>#' + esc(k) + '</li>'; }).join('') + '</ul>'
-          : '') +
-        '<div class="sheet__state">' +
-          '<b>' + esc(it.stateLabel || '예시 / 링크 연결 전') + '</b> — ' +
-          (it.url
-            ? '원문 링크로 이동합니다. 가격·구성은 작성 시점 기준이며 달라질 수 있습니다.'
-            : (it.status === 'published'
-              ? '게시된 기록입니다. 원문 링크는 아직 연결되지 않았습니다. 발행일 ' + esc(it.publishedAt || '-') + '.'
-              : '아직 실제 링크가 연결되지 않은 시안용 예시 항목입니다. 발행일 ' + esc(it.publishedAt || '-') + '.')) +
+        '<div class="sheet__scroll" id="sheet-scroll">' +
+          '<div class="sheet__hero">' +
+            '<div class="card__meta" style="margin:0">' +
+              (it._new ? '<span class="new">NEW</span>' : '') +
+              (it.ep ? '<span class="ep">' + esc(it.ep) + '</span>' : '') +
+              (it.kind ? '<span class="card__kind">' + esc(it.kind) + '</span>' : '') +
+              (c.label ? '<span class="card__kind">' + esc(c.label) + '</span>' : '') +
+            '</div>' +
+            '<h2 class="sheet__title" id="sheet-title">' + esc(it.title) + '</h2>' +
+            (it.summary ? '<p class="sheet__summary">' + esc(it.summary) + '</p>' : '') +
+            badges +
+            (it.productName ? '<p class="card__product"><span>제품</span>' + esc(it.productName) + '</p>' : '') +
+            topCta +
+          '</div>' +
+          (it.detail ? '<p class="sheet__detail">' + esc(it.detail) + '</p>' : '') +
+          sections +
+          (it.keywords && it.keywords.length
+            ? '<div class="sheet__tagblock"><span class="sheet__taglabel">검색 태그</span>' +
+              '<ul class="sheet__tags">' + it.keywords.map(function (k) { return '<li>#' + esc(k) + '</li>'; }).join('') + '</ul></div>'
+            : '') +
+          '<div class="sheet__state">' +
+            '<b>' + esc(it.stateLabel || '예시 / 링크 연결 전') + '</b> — ' +
+            (it.url
+              ? '원문 링크로 이동합니다. 가격·구성은 작성 시점 기준이며 달라질 수 있습니다.'
+              : (it.status === 'published'
+                ? '게시된 기록입니다. 원문 링크는 아직 연결되지 않았습니다. 발행일 ' + esc(fmtDate(it.publishedAt || '-')) + '.'
+                : '아직 실제 링크가 연결되지 않은 시안용 예시 항목입니다. 발행일 ' + esc(fmtDate(it.publishedAt || '-')) + '.')) +
+          '</div>' +
         '</div>' +
-        '<div class="sheet__actions">' + actions + '</div>' +
+        '<div class="sheet__foot">' + primaryBtnHTML(it, 'sheet__cta-bottom') + '</div>' +
       '</div>';
 
     var bd = sheetRoot.querySelector('.sheet-backdrop');
@@ -491,8 +591,16 @@
     });
     document.body.style.overflow = 'hidden';
     sheetRoot.querySelectorAll('[data-close]').forEach(function (el) { el.addEventListener('click', closeSheet); });
+    var moreBtn = sheetRoot.querySelector('[data-more]');
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function () {
+        var term = moreBtn.dataset.more || '';
+        closeSheet();
+        if (typeof moreHandler === 'function') moreHandler(term);
+      });
+    }
     var cb = sheetRoot.querySelector('.sheet__close');
-    if (cb) cb.focus();
+    if (cb) cb.focus({ preventScroll: true });
   }
 
   function closeSheet() {
@@ -504,7 +612,7 @@
     document.body.style.overflow = '';
     var t = sheetRoot;
     sheetRoot = null;
-    setTimeout(function () { if (t) t.innerHTML = ''; }, 260);
+    setTimeout(function () { if (t) t.innerHTML = ''; }, 320);
   }
 
   function fmtDate(s) {

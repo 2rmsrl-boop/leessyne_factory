@@ -25,6 +25,8 @@
   --accent:#B05026;
   --accent-soft:#F1E3D1;
   --on-accent:#FFFFFF;
+  --cta:var(--accent);
+  --on-cta:#FFFFFF;
   --font-display:'Noto Serif KR','Nanum Myeongjo',Georgia,serif;
   --font-body:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
   --font-mono:'JetBrains Mono','IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -361,11 +363,30 @@ ul{ margin:0; padding:0; list-style:none; }
   padding-bottom:1px; flex:none;
 }
 
+/* card flags (핵심 정보 배지 — 무료/유료·쪽수·업데이트) */
+.card__flags{ display:flex; flex-wrap:wrap; gap:6px; margin:11px 0 0; }
+.card__flags li{
+  font-size:11px; font-weight:600; letter-spacing:.01em; line-height:1.4;
+  color:color-mix(in srgb, var(--cta) 86%, var(--ink));
+  background:color-mix(in srgb, var(--cta) 9%, var(--surface));
+  border:1px solid color-mix(in srgb, var(--cta) 26%, transparent);
+  border-radius:999px; padding:4px 10px;
+}
+
 .card__foot{
-  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  display:flex; flex-direction:column; align-items:stretch; gap:10px;
   margin-top:14px; padding-top:12px;
   border-top:1px dashed color-mix(in srgb, var(--line) 92%, transparent);
 }
+.card__footrow{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.card__more{
+  flex:none; display:inline-flex; align-items:center; gap:3px;
+  min-height:44px; padding:0 6px;
+  font-size:13px; font-weight:700; letter-spacing:-0.01em; color:var(--cta);
+  white-space:nowrap; border-radius:8px;
+}
+.card__more svg{ width:14px; height:14px; }
+@media (hover:hover){ .card__more:hover{ text-decoration:underline; text-underline-offset:3px; } }
 .state{
   display:flex; align-items:center; gap:6px;
   font-size:11px; letter-spacing:.01em; color:var(--muted);
@@ -393,6 +414,34 @@ ul{ margin:0; padding:0; list-style:none; }
   .cta--accent:hover{ background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
 }
 
+/* ---------- primary action button (v3) ----------
+   계정별 --cta 색을 채운 큰 버튼: 최소 48px / 굵기 700 / 흰 글자
+   · 카드 footer와 상세 시트 상단·하단에 공통 사용 */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:48px; padding:0 20px;
+  border:1px solid transparent; border-radius:14px;
+  font-family:var(--font-body); font-size:15.5px; font-weight:700; letter-spacing:-0.01em; line-height:1.25;
+  text-align:center;
+  transition:background .16s ease, transform .12s ease, box-shadow .16s ease;
+}
+.btn__label{ display:inline-block; }
+.btn__ico{ width:19px; height:19px; flex:none; }
+.btn--primary{
+  background:var(--cta); color:var(--on-cta);
+  box-shadow:0 10px 22px -12px color-mix(in srgb, var(--cta) 80%, transparent);
+}
+@media (hover:hover){
+  .btn--primary:hover{ background:color-mix(in srgb, var(--cta) 86%, #000); }
+}
+.btn--primary:active{ transform:translateY(1px); }
+.btn--block{ width:100%; }
+.btn--xl{ min-height:56px; border-radius:16px; font-size:17px; padding:0 18px; }
+.btn--xl .btn__ico{ width:21px; height:21px; }
+.card__cta{ min-height:52px; font-size:16px; letter-spacing:-0.015em; border-radius:14px; }
+.card__cta .btn__ico{ width:20px; height:20px; }
+body[data-account="visizca"] .card__cta .btn__label{ letter-spacing:-0.02em; }
+
 /* empty state */
 .empty{
   text-align:center; padding:54px 20px 44px;
@@ -411,6 +460,7 @@ ul{ margin:0; padding:0; list-style:none; }
 }
 .empty p{ margin:8px 0 18px; font-size:13px; color:var(--muted); }
 .empty .cta{ height:40px; padding:0 18px; }
+.empty .btn{ min-width:220px; }
 
 /* --- footer --- */
 .foot{
@@ -422,59 +472,182 @@ ul{ margin:0; padding:0; list-style:none; }
 .foot a{ text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line); letter-spacing:.06em; }
 .foot small{ font-size:10.5px; letter-spacing:.02em; text-transform:none; }
 
-/* ---------- detail sheet ---------- */
+/* ---------- detail sheet (v3 · mini landing page) ---------- */
 .sheet-backdrop{
   position:fixed; inset:0; z-index:80;
-  background:rgba(16,13,9,.46);
+  background:rgba(16,13,9,.5);
   opacity:0; transition:opacity .2s ease;
 }
 .sheet-backdrop.is-open{ opacity:1; }
 .sheet{
   position:fixed; left:0; right:0; bottom:0; z-index:90;
-  max-height:86vh; overflow-y:auto;
+  max-height:92vh;
+  display:flex; flex-direction:column;
   background:var(--surface);
-  border-radius:20px 20px 0 0;
-  padding:10px 20px calc(28px + env(safe-area-inset-bottom));
+  border-radius:22px 22px 0 0;
   box-shadow:0 -18px 48px -20px rgba(16,13,9,.45);
   transform:translateY(102%);
-  transition:transform .26s cubic-bezier(.22,.8,.3,1);
-  overscroll-behavior:contain;
+  transition:transform .3s cubic-bezier(.22,.8,.3,1);
+  overflow:hidden;
 }
 .sheet.is-open{ transform:translateY(0); }
-.sheet__grab{ width:38px; height:4px; border-radius:99px; background:var(--line); margin:0 auto 14px; }
-.sheet__head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.sheet__head{
+  flex:none; padding:9px 14px 8px 20px;
+  background:var(--surface);
+  border-bottom:1px solid color-mix(in srgb, var(--line) 75%, transparent);
+}
+.sheet__grab{ width:38px; height:4px; border-radius:99px; background:var(--line); margin:0 auto 7px; }
+.sheet__headrow{ display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:34px; }
+.sheet__eyebrow{
+  font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; font-weight:700;
+  color:var(--accent); line-height:1.4;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
 .sheet__close{
-  width:34px; height:34px; border-radius:50%;
+  flex:none; width:36px; height:36px; border-radius:50%;
   display:grid; place-items:center; color:var(--muted);
   background:color-mix(in srgb, var(--line) 45%, transparent);
 }
 .sheet__close svg{ width:13px; height:13px; }
-.sheet__title{
-  margin:12px 0 0;
-  font-family:var(--font-display); font-weight:700;
-  font-size:23px; line-height:1.4; letter-spacing:-0.025em;
+.sheet__scroll{
+  flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  padding:0 20px 24px;
 }
-.sheet__summary{ margin:10px 0 0; font-size:14px; line-height:1.65; color:color-mix(in srgb, var(--ink) 65%, var(--bg)); }
-.sheet__detail{ margin:16px 0 0; padding-top:16px; border-top:1px solid var(--line); font-size:14px; line-height:1.78; color:var(--ink); white-space:pre-line; }
-.sheet__tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+.sheet__hero{ padding:18px 0 2px; }
+
+/* hero headline + badges */
+.sheet__title{
+  margin:10px 0 0;
+  font-family:var(--font-display); font-weight:700;
+  font-size:24px; line-height:1.36; letter-spacing:-0.025em;
+  color:var(--ink);
+}
+.sheet__summary{ margin:10px 0 0; font-size:15px; line-height:1.66; color:color-mix(in srgb, var(--ink) 66%, var(--bg)); }
+.sheet__badges{ display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.sheet__badges li{
+  font-size:12px; font-weight:700; letter-spacing:.005em; line-height:1.4;
+  color:color-mix(in srgb, var(--cta) 86%, var(--ink));
+  background:color-mix(in srgb, var(--cta) 10%, var(--surface));
+  border:1px solid color-mix(in srgb, var(--cta) 30%, transparent);
+  border-radius:999px; padding:5px 11px;
+  font-variant-numeric:tabular-nums;
+}
+
+/* top primary CTA */
+.sheet__cta-top{ margin-top:18px; display:flex; flex-direction:column; gap:7px; }
+.sheet__ctanote{ margin:0; text-align:center; font-size:12px; line-height:1.5; color:var(--muted); }
+
+/* intro paragraph */
+.sheet__detail{
+  margin:20px 0 0; padding-top:16px; border-top:1px solid var(--line);
+  font-size:15px; line-height:1.78; color:var(--ink); white-space:pre-line;
+}
+
+/* structured sections */
+.dsec{ margin-top:24px; }
+.dsec__title{
+  display:flex; align-items:center; gap:9px;
+  margin:0 0 11px;
+  font-family:var(--font-body); font-weight:700;
+  font-size:16.5px; letter-spacing:-0.02em; line-height:1.35; color:var(--ink);
+}
+.dsec__ico{
+  flex:none; width:28px; height:28px; border-radius:9px;
+  display:grid; place-items:center;
+  background:color-mix(in srgb, var(--cta) 12%, var(--surface));
+  color:var(--cta);
+}
+.dsec__ico svg{ width:16px; height:16px; }
+
+/* 이런 분께 딱 좋아요 */
+.checklist{ display:flex; flex-direction:column; gap:7px; }
+.checklist li{
+  display:flex; align-items:flex-start; gap:9px;
+  padding:11px 13px; border-radius:12px;
+  background:color-mix(in srgb, var(--cta) 5%, var(--surface));
+  border:1px solid color-mix(in srgb, var(--cta) 16%, transparent);
+  font-size:14px; line-height:1.55; color:var(--ink);
+}
+.checklist__mark{ flex:none; width:19px; height:19px; margin-top:1px; color:var(--cta); }
+.checklist__mark svg{ width:19px; height:19px; stroke-width:2; }
+
+/* 안에 담긴 내용 */
+.clist{ border-top:1px solid var(--line); }
+.clist__item{ padding:12px 0 12px 0; border-bottom:1px solid var(--line); }
+.clist__label{
+  position:relative; margin:0 0 5px; padding-left:13px;
+  font-size:13.5px; font-weight:700; letter-spacing:-0.01em; line-height:1.5;
+  color:var(--cta);
+}
+.clist__label::before{
+  content:""; position:absolute; left:1px; top:8px;
+  width:5px; height:5px; border-radius:1px; background:var(--cta);
+  transform:rotate(45deg);
+}
+.clist__text{ margin:0; font-size:14px; line-height:1.68; color:color-mix(in srgb, var(--ink) 88%, var(--bg)); }
+
+/* 바로 쓰는 방법 */
+.steplist{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:11px; }
+.steplist li{ display:flex; align-items:flex-start; gap:10px; }
+.steplist__no{
+  flex:none; width:26px; height:26px; border-radius:50%;
+  display:grid; place-items:center;
+  background:var(--cta); color:var(--on-cta);
+  font-size:13px; font-weight:800; line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.steplist__text{ margin:2px 0 0; font-size:14px; line-height:1.62; color:var(--ink); }
+
+/* 안내 사항 */
+.notelist{
+  display:flex; flex-direction:column; gap:6px;
+  padding:13px 14px; border-radius:12px;
+  background:color-mix(in srgb, var(--line) 26%, transparent);
+  border:1px solid color-mix(in srgb, var(--line) 75%, transparent);
+}
+.notelist li{
+  position:relative; padding-left:11px;
+  font-size:12.5px; line-height:1.62; color:color-mix(in srgb, var(--muted) 88%, var(--ink));
+}
+.notelist li::before{ content:"·"; position:absolute; left:1px; top:0; font-weight:700; }
+
+/* tags + state */
+.sheet__tagblock{ margin-top:22px; }
+.sheet__taglabel{
+  display:block; margin-bottom:8px;
+  font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--muted);
+}
+.sheet__tags{ display:flex; flex-wrap:wrap; gap:6px; margin:0; }
 .sheet__tags li{
   font-size:11.5px; color:var(--muted);
   background:color-mix(in srgb, var(--line) 36%, transparent);
   border-radius:999px; padding:4px 10px;
 }
 .sheet__state{
-  margin-top:18px; padding:11px 13px; border-radius:8px;
+  margin-top:18px; padding:11px 13px; border-radius:10px;
   background:color-mix(in srgb, var(--accent-soft) 62%, transparent);
   border:1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   font-size:12px; line-height:1.55; color:color-mix(in srgb, var(--accent) 80%, var(--ink));
 }
-.sheet__actions{ margin-top:16px; display:flex; }
-.sheet__actions .cta{ width:100%; justify-content:center; height:46px; font-size:14px; }
-.sheet__actions .cta[aria-disabled="true"]{ opacity:.55; pointer-events:none; }
+
+/* bottom sticky primary CTA (always visible inside the sheet) */
+.sheet__foot{
+  flex:none;
+  padding:12px 20px calc(12px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb, var(--surface) 96%, transparent);
+  border-top:1px solid var(--line);
+  box-shadow:0 -10px 24px -18px rgba(16,13,9,.35);
+}
+.sheet__foot .btn{ min-height:54px; }
 
 @media (min-width:720px){
-  .sheet{ left:50%; right:auto; bottom:auto; top:50%; width:min(560px, 92vw); border-radius:18px; transform:translate(-50%,-46%) scale(.98); opacity:0; transition:transform .22s ease, opacity .22s ease; }
+  .sheet{ left:50%; right:auto; bottom:auto; top:50%; width:min(600px, 92vw); max-height:88vh; border-radius:20px; transform:translate(-50%,-46%) scale(.98); opacity:0; transition:transform .22s ease, opacity .22s ease; }
   .sheet.is-open{ transform:translate(-50%,-50%) scale(1); opacity:1; }
+  .sheet__grab{ display:none; }
+  .sheet__head{ padding-top:14px; }
+  .sheet__foot{ padding-bottom:14px; }
+  .sheet__foot .btn{ min-height:50px; }
 }
 
 /* ============================================================

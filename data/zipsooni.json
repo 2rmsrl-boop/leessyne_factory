@@ -15,7 +15,9 @@
     "line": "#DFE0D2",
     "accent": "#667552",
     "accentSoft": "#E7EADB",
-    "onAccent": "#FFFFFF"
+    "onAccent": "#FFFFFF",
+    "cta": "#4E6B3D",
+    "onCta": "#FFFFFF"
   },
   "affiliateEnabled": true,
   "updatedAt": "2026-12-31",

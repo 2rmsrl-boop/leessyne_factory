@@ -100,6 +100,17 @@ python3 -m http.server 8765
 - CDN이 막혀도 로컬 폴백(`Nanum Myeongjo` · `Pretendard` · 시스템 산스)으로 읽힌다. 허브(`index.html`) 카드 제목도 계정별 디스플레이 폰트로 미리보기된다(`data-acct`).
 - 검증: `python3 tools/qa_v2_shots.py` → `tools/fonts_v2_result.json`에 계정별 `document.fonts` loaded 목록·적용 폰트·콘솔 에러 0·검색/카테고리/시트 회귀 결과가 남는다.
 
+### CTA·상세 리뉴얼 (v3 · 2027-01-02)
+
+- **주요 CTA 버튼**: 카드 footer와 상세 시트 상단·하단 모두 동일한 `.btn.btn--primary` 버튼을 쓴다.
+  `min-height:48px`(카드 52px · 상세 54/56px), `font-weight:700`, 흰 글자, 계정별 `theme.cta` 색을 채운다.
+  계정별 `theme.cta` — `zipbab #C2410C`(웜 오렌지레드) · `visizca #1D4ED8`(딥 인디고블루) · `leessyne #047857`(에메랄드) · `oneroom #4F6B2F` · `zipsooni #4E6B3D` · `cart #C9351C`. 미지정이면 `accent`를 쓴다.
+- **버튼 위치**: 카드 하단(상태 줄 + 주 버튼), 상세 시트 히어로 바로 아래(top CTA)와 시트 하단 고정 바(bottom CTA, 스크롤해도 항상 보임).
+  외부 링크 카드(PDF 다운로드·Gumroad·인스타)에도 상태 줄 오른쪽에 **'자세히 보기'** 보조 진입점이 있어 상세를 열 수 있다.
+  링크가 없는 항목의 상세 하단 CTA는 **'같은 주제 더 보기'** — `moreQuery`(없으면 첫 keyword)로 보드 검색을 다시 건다.
+- **상세 시트**: 미니 랜딩페이지 구조 — 배지(`badges`) → 제목 → 요약 → top CTA → `detail` 리드 → **이런 분께 딱 좋아요**(`audience`) → **안에 담긴 내용**(`contents`) → **바로 쓰는 방법**(`steps`) → **안내 사항**(`notes`) → 검색 태그 → 상태 안내 → 하단 고정 CTA.
+- 기존 `.cta` 클래스는 빈 상태· 오류 화면용 보조 버튼으로만 남아 있다.
+
 ### 법규·신뢰 규칙 (자동)
 
 - `affiliateEnabled: true` 인 계정은 페이지 최상단에 **sticky** 공정위 문구가 항상 고정됩니다.
@@ -179,10 +190,18 @@ python3 -m http.server 8765
 | `items[].stateLabel` | ✔ | 카드 하단 상태 문구. 시안 단계에선 **`예시 / 링크 연결 전`** 처럼 솔직하게 |
 | `items[].url` |  | 실제 링크가 확인된 항목만. 없으면 `null` → 버튼은 안내 시트만 연다 |
 | `items[].affiliate` |  | 제휴 링크면 `true` (`rel="sponsored nofollow"`) |
-| `items[].detail` |  | 시트 본문 |
+| `items[].detail` |  | 시트 리드 문단 (2~3문장) |
+| `items[].badges` |  | 상세 상단 배지 (무료/유료 · 쪽수/종수 · 업데이트 날짜 등). 카드에는 앞 3개까지 노출 |
+| `items[].audience` |  | '이런 분께 딱 좋아요' 체크리스트 (`string[]`) |
+| `items[].contents` |  | '안에 담긴 내용' 목록 (`[{ "label": "...", "text": "..." }]`) |
+| `items[].steps` |  | '바로 쓰는 방법' 번호 목록 (`string[]`) |
+| `items[].notes` |  | '안내 사항' 주의·면책 (`string[]`) |
+| `items[].ctaLabel` / `ctaNote` |  | 대표 CTA 문구 · 버튼 아래 한 줄 안내 |
+| `items[].moreQuery` |  | 링크 없는 항목의 '같은 주제 더 보기' 검색어 (없으면 첫 keyword) |
+| `theme.cta` / `theme.onCta` |  | 대표 CTA 버튼 배경/글자색 (미지정 시 `accent`/흰색) |
 | `categories[]` | ✔ | `id`, `label`, `en`(표지 영문 라벨), `icon` |
 | `theme.display` | ✔ | `serif` 또는 `sans` |
-| `quickSearches` |  | 검색창 아래 추천 검색어 칩 (2~4개) |
+| `quickSearches` |  | 검색창 아래 추천 검색어 칩 (2~4개, **`published` 항목에서 최소 1개 매칭되는 말만** 넣는다) |
 
 **아이콘 키**: `droplet` `shirt` `bath` `snow` `lamp` `box` `sparkle` `grid` `doc` `tag` `plate` `bag` `door` `cup` `hair` `cart`
 
