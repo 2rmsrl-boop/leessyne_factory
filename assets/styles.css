@@ -472,7 +472,10 @@ body[data-account="visizca"] .card__cta .btn__label{ letter-spacing:-0.02em; }
 .foot a{ text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line); letter-spacing:.06em; }
 .foot small{ font-size:10.5px; letter-spacing:.02em; text-transform:none; }
 
-/* ---------- detail sheet (v3 · mini landing page) ---------- */
+/* ---------- detail sheet (v3.1 · 한 화면 슬림판) ----------
+   · 첫 화면: 뱃지(최대 3) · 제목 · 요약 · 큰 CTA · '이런 분께 딱 좋아요' 3줄 · 접힌 <details> 토글
+   · 긴 섹션은 <details class="sheet-more"> 안에 접어 둔다
+   · 하단 고정 CTA 제거 → 하단 패딩으로 Netlify 배지(#nl-badge-frame · 우하단 188×64)와 겹침 방지 */
 .sheet-backdrop{
   position:fixed; inset:0; z-index:80;
   background:rgba(16,13,9,.5);
@@ -512,19 +515,21 @@ body[data-account="visizca"] .card__cta .btn__label{ letter-spacing:-0.02em; }
 .sheet__scroll{
   flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch;
   overscroll-behavior:contain;
-  padding:0 20px 24px;
+  /* 하단 80px: Netlify 'Powered by Netlify' 배지(우하단 · 높이 64px)가 내용·버튼을 가리지 않는 안전 영역 */
+  padding:0 20px calc(80px + env(safe-area-inset-bottom));
 }
-.sheet__hero{ padding:18px 0 2px; }
+.sheet__hero{ padding:14px 0 2px; }
+.sheet__meta{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0 0 8px; }
 
 /* hero headline + badges */
 .sheet__title{
-  margin:10px 0 0;
+  margin:0;
   font-family:var(--font-display); font-weight:700;
-  font-size:24px; line-height:1.36; letter-spacing:-0.025em;
+  font-size:23px; line-height:1.32; letter-spacing:-0.025em;
   color:var(--ink);
 }
-.sheet__summary{ margin:10px 0 0; font-size:15px; line-height:1.66; color:color-mix(in srgb, var(--ink) 66%, var(--bg)); }
-.sheet__badges{ display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.sheet__summary{ margin:8px 0 0; font-size:14.5px; line-height:1.55; color:color-mix(in srgb, var(--ink) 66%, var(--bg)); }
+.sheet__badges{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
 .sheet__badges li{
   font-size:12px; font-weight:700; letter-spacing:.005em; line-height:1.4;
   color:color-mix(in srgb, var(--cta) 86%, var(--ink));
@@ -535,13 +540,50 @@ body[data-account="visizca"] .card__cta .btn__label{ letter-spacing:-0.02em; }
 }
 
 /* top primary CTA */
-.sheet__cta-top{ margin-top:18px; display:flex; flex-direction:column; gap:7px; }
-.sheet__ctanote{ margin:0; text-align:center; font-size:12px; line-height:1.5; color:var(--muted); }
+.sheet__cta-top{ margin-top:14px; display:flex; flex-direction:column; gap:6px; }
+.sheet__ctanote{ margin:0; text-align:center; font-size:11.5px; line-height:1.45; color:var(--muted); }
 
-/* intro paragraph */
+/* 이런 분께 딱 좋아요 — 첫 화면 핵심 3줄 (v3.1) */
+.sheet__hl{
+  margin-top:16px; padding:12px 14px 13px; border-radius:14px;
+  background:color-mix(in srgb, var(--cta) 6%, var(--surface));
+  border:1px solid color-mix(in srgb, var(--cta) 18%, transparent);
+}
+.sheet__hltitle{
+  display:flex; align-items:center; gap:7px; margin:0 0 8px;
+  font-family:var(--font-body); font-weight:700;
+  font-size:13px; letter-spacing:-0.01em; line-height:1.35; color:var(--cta);
+}
+.sheet__hlico{ flex:none; width:17px; height:17px; display:grid; place-items:center; }
+.sheet__hlico svg{ width:15px; height:15px; }
+.hlist{ display:flex; flex-direction:column; gap:6px; }
+.hlist li{
+  display:flex; align-items:flex-start; gap:8px;
+  font-size:14px; line-height:1.42; font-weight:600; letter-spacing:-0.01em; color:var(--ink);
+}
+.hlist__mark{ flex:none; width:17px; height:17px; margin-top:0; color:var(--cta); }
+.hlist__mark svg{ width:17px; height:17px; stroke-width:2.2; }
+
+/* 자세한 구성 · 안내 보기 — 접힘 <details> (v3.1) */
+.sheet-more{ margin-top:14px; border-top:1px solid var(--line); }
+.sheet-more__sum{
+  list-style:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  padding:14px 4px 13px;
+  font-size:13.5px; font-weight:700; letter-spacing:-0.01em; line-height:1.4;
+  color:color-mix(in srgb, var(--ink) 74%, var(--bg));
+}
+.sheet-more__sum::-webkit-details-marker{ display:none; }
+.sheet-more__sum::marker{ content:""; }
+.sheet-more__chev{ font-style:normal; font-size:11px; line-height:1; color:var(--muted); transition:transform .2s ease; }
+.sheet-more[open] .sheet-more__chev{ transform:rotate(180deg); }
+.sheet-more__body{ padding:2px 0 4px; }
+.sheet-more__body > :first-child{ margin-top:0; }
+
+/* intro paragraph (접힌 상세 안) */
 .sheet__detail{
-  margin:20px 0 0; padding-top:16px; border-top:1px solid var(--line);
-  font-size:15px; line-height:1.78; color:var(--ink); white-space:pre-line;
+  margin:0; padding-top:0; border-top:0;
+  font-size:14.5px; line-height:1.75; color:var(--ink); white-space:pre-line;
 }
 
 /* structured sections */
@@ -560,7 +602,7 @@ body[data-account="visizca"] .card__cta .btn__label{ letter-spacing:-0.02em; }
 }
 .dsec__ico svg{ width:16px; height:16px; }
 
-/* 이런 분께 딱 좋아요 */
+/* 이런 분께 딱 좋아요 — v3.1부터 시트 첫 화면은 .sheet__hl/.hlist 사용 (아래 .checklist는 v3 레거시) */
 .checklist{ display:flex; flex-direction:column; gap:7px; }
 .checklist li{
   display:flex; align-items:flex-start; gap:9px;
@@ -631,23 +673,12 @@ body[data-account="visizca"] .card__cta .btn__label{ letter-spacing:-0.02em; }
   font-size:12px; line-height:1.55; color:color-mix(in srgb, var(--accent) 80%, var(--ink));
 }
 
-/* bottom sticky primary CTA (always visible inside the sheet) */
-.sheet__foot{
-  flex:none;
-  padding:12px 20px calc(12px + env(safe-area-inset-bottom));
-  background:color-mix(in srgb, var(--surface) 96%, transparent);
-  border-top:1px solid var(--line);
-  box-shadow:0 -10px 24px -18px rgba(16,13,9,.35);
-}
-.sheet__foot .btn{ min-height:54px; }
-
 @media (min-width:720px){
   .sheet{ left:50%; right:auto; bottom:auto; top:50%; width:min(600px, 92vw); max-height:88vh; border-radius:20px; transform:translate(-50%,-46%) scale(.98); opacity:0; transition:transform .22s ease, opacity .22s ease; }
   .sheet.is-open{ transform:translate(-50%,-50%) scale(1); opacity:1; }
   .sheet__grab{ display:none; }
   .sheet__head{ padding-top:14px; }
-  .sheet__foot{ padding-bottom:14px; }
-  .sheet__foot .btn{ min-height:50px; }
+  .sheet__scroll{ padding-bottom:28px; }
 }
 
 /* ============================================================

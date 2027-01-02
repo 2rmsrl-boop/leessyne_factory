@@ -473,7 +473,10 @@
     }
   }
 
-  /* ---------- detail sheet (v3 · mini landing page) ---------- */
+  /* ---------- detail sheet (v3.1 · one-screen slim) ----------
+     · 접힘(첫 화면): 뱃지(최대 3) · 제목 · 한 줄 요약 · 큰 CTA · '이런 분께 딱 좋아요' 3줄 · '자세한 구성 · 안내 보기' 토글
+     · 펼침(<details class="sheet-more">): 리드문 · 안에 담긴 내용 · 바로 쓰는 방법 · 안내 사항 · 검색 태그 · 상태
+     · 하단 고정 CTA(sheet__foot)는 상단 CTA와 중복이라 제거(Netlify 배지와 겹침도 함께 해소) ---------- */
   var sheetRoot = null;
 
   function isPdfUrl(u) { return /\.pdf(\?|#|$)/i.test(String(u || '')); }
@@ -504,16 +507,31 @@
     sheetRoot = document.getElementById('sheet-root');
     var c = it._cat || { label: '', en: '' };
 
-    /* --- 구조화 상세 섹션 (데이터에 있을 때만) --- */
-    var sections = '';
-    if (it.audience && it.audience.length) {
-      sections += sectionHTML('이런 분께 딱 좋아요', 'heart',
-        '<ul class="checklist">' + it.audience.map(function (t) {
-          return '<li><span class="checklist__mark">' + icon('check') + '</span><span>' + esc(t) + '</span></li>';
-        }).join('') + '</ul>', 'audience');
-    }
+    /* --- 첫 화면: 뱃지 최대 3개 --- */
+    var badges = (it.badges && it.badges.length)
+      ? '<ul class="sheet__badges">' + it.badges.slice(0, 3).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '';
+
+    /* --- 첫 화면: 큰 기본 CTA (외부 링크가 없으면 같은 주제 더 보기) --- */
+    var topCta = '<div class="sheet__cta-top">' + primaryBtnHTML(it, '') +
+      (it.ctaNote ? '<p class="sheet__ctanote">' + esc(it.ctaNote) + '</p>' : '') + '</div>';
+
+    /* --- 첫 화면: 핵심 3줄 (highlights 우선, 없으면 audience 앞 3개) --- */
+    var hlSrc = (it.highlights && it.highlights.length) ? it.highlights : (it.audience || []);
+    var hlItems = hlSrc.slice(0, 3);
+    var highlight = hlItems.length
+      ? '<section class="sheet__hl" aria-label="이런 분께 딱 좋아요">' +
+          '<h3 class="sheet__hltitle"><span class="sheet__hlico">' + icon('heart') + '</span>이런 분께 딱 좋아요</h3>' +
+          '<ul class="hlist">' + hlItems.map(function (t) {
+            return '<li><span class="hlist__mark">' + icon('check') + '</span><span>' + esc(t) + '</span></li>';
+          }).join('') + '</ul>' +
+        '</section>'
+      : '';
+
+    /* --- 접힌 상세(<details class="sheet-more">) 안에 들어가는 긴 섹션들 --- */
+    var more = '';
+    if (it.detail) more += '<p class="sheet__detail">' + esc(it.detail) + '</p>';
     if (it.contents && it.contents.length) {
-      sections += sectionHTML('안에 담긴 내용', 'layers',
+      more += sectionHTML('안에 담긴 내용', 'layers',
         '<ul class="clist">' + it.contents.map(function (row) {
           if (typeof row === 'string') row = { text: row };
           return '<li class="clist__item">' +
@@ -522,25 +540,36 @@
         }).join('') + '</ul>', 'contents');
     }
     if (it.steps && it.steps.length) {
-      sections += sectionHTML('바로 쓰는 방법', 'arrowRight',
+      more += sectionHTML('바로 쓰는 방법', 'arrowRight',
         '<ol class="steplist">' + it.steps.map(function (t, i) {
           return '<li><span class="steplist__no">' + (i + 1) + '</span><p class="steplist__text">' + esc(t) + '</p></li>';
         }).join('') + '</ol>', 'steps');
     }
     if (it.notes && it.notes.length) {
-      sections += sectionHTML('안내 사항', 'info',
+      more += sectionHTML('안내 사항', 'info',
         '<ul class="notelist">' + it.notes.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>', 'notes');
     }
+    if (it.keywords && it.keywords.length) {
+      more += '<div class="sheet__tagblock"><span class="sheet__taglabel">검색 태그</span>' +
+        '<ul class="sheet__tags">' + it.keywords.map(function (k) { return '<li>#' + esc(k) + '</li>'; }).join('') + '</ul></div>';
+    }
+    more += '<div class="sheet__state">' +
+      '<b>' + esc(it.stateLabel || '예시 / 링크 연결 전') + '</b> — ' +
+      (it.url
+        ? '원문 링크로 이동합니다. 가격·구성은 작성 시점 기준이며 달라질 수 있습니다.'
+        : (it.status === 'published'
+          ? '게시된 기록입니다. 원문 링크는 아직 연결되지 않았습니다. 발행일 ' + esc(fmtDate(it.publishedAt || '-')) + '.'
+          : '아직 실제 링크가 연결되지 않은 시안용 예시 항목입니다. 발행일 ' + esc(fmtDate(it.publishedAt || '-')) + '.')) +
+    '</div>';
 
-    var badges = (it.badges && it.badges.length)
-      ? '<ul class="sheet__badges">' + it.badges.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '';
-
-    var topCta = it.url
-      ? '<div class="sheet__cta-top">' + primaryBtnHTML(it, '') +
-        (it.ctaNote ? '<p class="sheet__ctanote">' + esc(it.ctaNote) + '</p>' : '') + '</div>'
-      : '';
+    var detailsHTML = '<details class="sheet-more">' +
+      '<summary class="sheet-more__sum"><span>자세한 구성 · 안내 보기</span><i class="sheet-more__chev" aria-hidden="true">▾</i></summary>' +
+      '<div class="sheet-more__body">' + more + '</div>' +
+    '</details>';
 
     var eyebrow = [ (c.en || c.label || ''), (it.kind || '') ].filter(Boolean).join(' · ');
+    var metaRow = (it._new ? '<span class="new">NEW</span>' : '') +
+      (it.ep ? '<span class="ep">' + esc(it.ep) + '</span>' : '');
 
     sheetRoot.innerHTML =
       '<div class="sheet-backdrop" data-close></div>' +
@@ -554,34 +583,16 @@
         '</div>' +
         '<div class="sheet__scroll" id="sheet-scroll">' +
           '<div class="sheet__hero">' +
-            '<div class="card__meta" style="margin:0">' +
-              (it._new ? '<span class="new">NEW</span>' : '') +
-              (it.ep ? '<span class="ep">' + esc(it.ep) + '</span>' : '') +
-              (it.kind ? '<span class="card__kind">' + esc(it.kind) + '</span>' : '') +
-              (c.label ? '<span class="card__kind">' + esc(c.label) + '</span>' : '') +
-            '</div>' +
+            (metaRow ? '<div class="sheet__meta">' + metaRow + '</div>' : '') +
             '<h2 class="sheet__title" id="sheet-title">' + esc(it.title) + '</h2>' +
             (it.summary ? '<p class="sheet__summary">' + esc(it.summary) + '</p>' : '') +
             badges +
             (it.productName ? '<p class="card__product"><span>제품</span>' + esc(it.productName) + '</p>' : '') +
             topCta +
           '</div>' +
-          (it.detail ? '<p class="sheet__detail">' + esc(it.detail) + '</p>' : '') +
-          sections +
-          (it.keywords && it.keywords.length
-            ? '<div class="sheet__tagblock"><span class="sheet__taglabel">검색 태그</span>' +
-              '<ul class="sheet__tags">' + it.keywords.map(function (k) { return '<li>#' + esc(k) + '</li>'; }).join('') + '</ul></div>'
-            : '') +
-          '<div class="sheet__state">' +
-            '<b>' + esc(it.stateLabel || '예시 / 링크 연결 전') + '</b> — ' +
-            (it.url
-              ? '원문 링크로 이동합니다. 가격·구성은 작성 시점 기준이며 달라질 수 있습니다.'
-              : (it.status === 'published'
-                ? '게시된 기록입니다. 원문 링크는 아직 연결되지 않았습니다. 발행일 ' + esc(fmtDate(it.publishedAt || '-')) + '.'
-                : '아직 실제 링크가 연결되지 않은 시안용 예시 항목입니다. 발행일 ' + esc(fmtDate(it.publishedAt || '-')) + '.')) +
-          '</div>' +
+          highlight +
+          detailsHTML +
         '</div>' +
-        '<div class="sheet__foot">' + primaryBtnHTML(it, 'sheet__cta-bottom') + '</div>' +
       '</div>';
 
     var bd = sheetRoot.querySelector('.sheet-backdrop');
@@ -597,6 +608,16 @@
         var term = moreBtn.dataset.more || '';
         closeSheet();
         if (typeof moreHandler === 'function') moreHandler(term);
+      });
+    }
+    var det = sheetRoot.querySelector('.sheet-more');
+    if (det) {
+      det.addEventListener('toggle', function () {
+        if (!det.open || !sheetRoot) return;
+        var sc = sheetRoot.querySelector('.sheet__scroll');
+        if (!sc) return;
+        var top = det.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop;
+        try { sc.scrollTo({ top: Math.max(0, top - 8), behavior: 'smooth' }); } catch (err) { sc.scrollTop = Math.max(0, top - 8); }
       });
     }
     var cb = sheetRoot.querySelector('.sheet__close');
