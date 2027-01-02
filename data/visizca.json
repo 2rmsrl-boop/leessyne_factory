@@ -41,7 +41,7 @@
       "publishedAt": "2026-12-30",
       "status": "ready",
       "stateLabel": "게시 대기 / 링크 연결 전",
-      "detail": "=TRIM(TEXTSPLIT(A2,,\",\")) 로 한 칸에 붙은 이름을 여러 열로 나누는 30초 릴스.\n※ 2026-12-30 게시 승인 대기 상태 · 발행 후 링크를 연결합니다."
+      "detail": "=TRIM(TEXTSPLIT(A2,\",\")) 로 한 칸에 붙은 이름을 여러 열로 나누는 30초 릴스.\n※ 2026-12-30 게시 승인 대기 상태 · 발행 후 링크를 연결합니다."
     },
     {
       "id": "vstack-merge-sheets",
