@@ -174,7 +174,7 @@ python3 -m http.server 8765
 | `items[].image` |  | 커버 사진 경로 (root 기준 `assets/covers/...`). 없으면 타이포 표지 자동 생성 |
 | `items[].keywords` / `tags` |  | 검색어. 시트 하단에 `#키워드`로 표시 |
 | `items[].publishedAt` | ✔ | `YYYY-MM-DD`. **최신순 정렬 기준** |
-| `items[].status` |  | `published` / `ready` / `sample` (표시용 메타) |
+| `items[].status` | ✔ | `published` / `ready` / `sample`. **`published`만 공개 보드·검색·최신 목록에 노출**되고, `ready`·`sample`(및 필드 누락)은 데이터에만 남고 렌더링에서 제외된다 |
 | `items[].stateLabel` | ✔ | 카드 하단 상태 문구. 시안 단계에선 **`예시 / 링크 연결 전`** 처럼 솔직하게 |
 | `items[].url` |  | 실제 링크가 확인된 항목만. 없으면 `null` → 버튼은 안내 시트만 연다 |
 | `items[].affiliate` |  | 제휴 링크면 `true` (`rel="sponsored nofollow"`) |
@@ -189,13 +189,13 @@ python3 -m http.server 8765
 
 ## 5. 에이전트가 새 항목을 추가하는 규칙
 
-1. **파일 하나만 수정** — `data/<account>.json`의 `items` 배열 **맨 앞**에 새 객체를 추가합니다. (정렬은 JS가 하므로 위치는 상관없지만 맨 앞이 보기 편함)
-2. **`publishedAt`을 오늘 날짜로** 넣으면 자동으로 최신순 맨 위에 올라가고 **`NEW` 배지**가 붙습니다. (가장 큰 `publishedAt`을 가진 항목이 자동 NEW — 별도 플래그 불필요)
+1. **파일 하나만 수정** — `data/<account>.json`의 `items` 배열 **맨 앞**에 새 객체를 추가합니다. (정렬은 JS가 하므로 위치는 상관없지만 맨 앞이 보기 편함) 새 항목은 `status: "sample"`(또는 `"ready"`)로 두면 방문자에게 보이지 않고, 실제로 게시한 뒤 `status: "published"`로 바꾸면 그때부터 공개 보드에 나타납니다.
+2. **`publishedAt`을 오늘 날짜로** 넣으면 자동으로 최신순 맨 위에 올라가고 **`NEW` 배지**가 붙습니다. (공개 항목 중 가장 큰 `publishedAt`이 자동 NEW — 별도 플래그 불필요, `sample`·`ready`는 정렬·NEW 계산에서 빠짐)
 3. **`ep` 번호는 기존 최대값 +1**로 맞춥니다. (예: 마지막 `NO.09` → `NO.10`) `EP.` 시리즈는 시리즈물만.
 4. **가짜 링크·가짜 최저가 금지** — 확인된 URL이 없으면 `url: null`, `stateLabel: "예시 / 링크 연결 전"`. 실측 가격을 쓸 땐 기준일을 함께 적습니다(`2026-12-22 실측 기준`).
 5. **실제 게시/링크 연결 후** — `url`·`status: "published"`·`stateLabel: "게시됨 · 원문 링크"`로 갱신. 제휴 링크면 `affiliate: true`.
 6. **제휴 링크가 생기는 계정**은 `affiliateEnabled: true` 유지 (상단 공정위 문구 자동 노출). `leessyne`은 1/2 해제 전까지 `false` 고정.
-7. **`updatedAt`**을 오늘 날짜로 갱신합니다. (헤더 `UPDATED` 표시)
+7. **`updatedAt`**을 오늘 날짜로 갱신합니다. (헤더 `UPDATED`는 공개 항목 중 최신 `publishedAt`을 우선 표시하고, 공개 항목이 없으면 `—`입니다)
 8. **새 카테고리**가 필요하면 `categories`에 `{id,label,en,icon}`을 추가하고 `items[].category`에 그 id를 씁니다. 카테고리 칩·개수는 자동 계산됩니다.
 9. **새 계정**을 추가하려면 `data/<new>.json` 생성 → `data/accounts.json`의 `order`에 추가 → `new/index.html`은 기존 계정 stub을 복사해 `data-account="new"`만 바꿈.
 10. 수정 후 로컬 서버로 열어 **JSON 문법 오류·검색 동작**을 확인합니다. `tools/qa_shots.py`로 자동 QA/캡처 가능.

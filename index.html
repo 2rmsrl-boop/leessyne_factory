@@ -35,7 +35,7 @@
     <div class="hub__facts">
       <span>월 0원 · 정적 호스팅</span>
       <span>데이터 JSON 하나로 갱신</span>
-      <span>6개 계정 · 53개 컬렉션</span>
+      <span id="fact-collections">6개 계정 · 11개 컬렉션</span>
       <span>모바일 390px 최적화</span>
     </div>
   </header>
@@ -45,7 +45,7 @@
   </section>
 
   <div class="hub__note">
-    <b>운영 방식</b> — 에이전트는 <b>data/&lt;account&gt;.json</b>의 <code>items</code> 배열 맨 위에 새 항목을 추가하기만 하면 됩니다. 페이지가 최신 <code>publishedAt</code> 기준으로 자동 정렬하고, 가장 최신 항목에는 <b>NEW</b> 배지가 붙습니다. 검색은 <code>?q=무드</code>, 카테고리는 <code>?cat=향·바디</code> 파라미터로 바로 직행할 수 있어요.
+    <b>운영 방식</b> — 항목은 <b>data/&lt;account&gt;.json</b>의 <code>items</code>에 두고, <code>status</code>가 <code>published</code>인 것만 공개 보드에 노출됩니다. (<code>sample</code>·<code>ready</code> 항목은 데이터에만 남고 방문자에게는 보이지 않습니다.) 페이지가 최신 <code>publishedAt</code> 기준으로 자동 정렬하고, 가장 최신 항목에는 <b>NEW</b> 배지가 붙습니다. 검색은 <code>?q=무드</code>, 카테고리는 <code>?cat=향·바디</code> 파라미터로 바로 직행할 수 있어요.
   </div>
 
   <footer class="hub__foot">

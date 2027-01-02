@@ -4,6 +4,8 @@
    · hub mode     : data/accounts.json 순서대로 모든 계정 카드 렌더
    · 검색(통합) · 카테고리 필터 · 추천 검색어 · URL 쿼리(?q=, ?cat=) 직행
    · 최신 publishedAt 자동 NEW 배지 + 최신순 정렬
+   · 공개 규칙: items[].status === "published" 인 항목만 공개 보드/검색/최신 목록에 노출
+     (sample · ready 항목은 data/*.json에 남아 있지만 렌더링 단계에서 제외)
    ============================================================ */
 (function () {
   'use strict';
@@ -97,33 +99,46 @@
   }
 
   /* ---------- data prep ---------- */
-  function prep(data) {
-    var cats = (data.categories || []).slice();
-    var catMap = {};
-    cats.forEach(function (c) { catMap[c.id] = c; });
+  // 공개 규칙: status가 정확히 "published"인 항목만 노출. (필드 누락·sample·ready는 비노출)
+  function isPublicItem(it) { return !!it && it.status === 'published'; }
 
-    var items = (data.items || []).map(function (it, i) {
+  function prep(data) {
+    var all = (data.items || []);
+    var items = [];
+    var hidden = 0;
+    all.forEach(function (it, i) {
+      if (!isPublicItem(it)) { hidden++; return; }
       var copy = {};
       Object.keys(it).forEach(function (k) { copy[k] = it[k]; });
       copy._i = i;
       copy._date = it.publishedAt || it.updatedAt || '';
-      copy._cat = catMap[it.category] || { id: it.category || '', label: it.category || '', icon: 'sparkle' };
+      items.push(copy);
+    });
+
+    // 카테고리 칩은 공개 항목이 하나 이상 있는 카테고리만
+    var used = {};
+    items.forEach(function (it) { used[it.category] = true; });
+    var cats = (data.categories || []).filter(function (c) { return !!used[c.id]; });
+    var catMap = {};
+    cats.forEach(function (c) { catMap[c.id] = c; });
+
+    items.forEach(function (copy) {
+      copy._cat = catMap[copy.category] || { id: copy.category || '', label: copy.category || '', icon: 'sparkle' };
       copy._hay = norm([
-        it.ep, it.seriesNo, it.title, it.summary, it.productName, it.kind,
-        copy._cat.label, copy._cat.id, (it.keywords || []).join(' '),
-        (it.tags || []).join(' '), it.searchExtra
+        copy.ep, copy.seriesNo, copy.title, copy.summary, copy.productName, copy.kind,
+        copy._cat.label, copy._cat.id, (copy.keywords || []).join(' '),
+        (copy.tags || []).join(' '), copy.searchExtra
       ].join(' '));
-      return copy;
     });
 
     // 최신순 (publishedAt desc, 동률이면 원본 순서)
     items.sort(function (a, b) {
-      if (a._date !== b._date) return b._date.localeCompare(a._date);
+      if (a._date !== b._date) return String(b._date).localeCompare(String(a._date));
       return a._i - b._i;
     });
     var latest = items.length ? items[0]._date : '';
     items.forEach(function (it) { it._new = !!latest && it._date === latest; });
-    return { cats: cats, catMap: catMap, items: items, latest: latest };
+    return { cats: cats, catMap: catMap, items: items, latest: latest, hidden: hidden };
   }
 
   function matchesQuery(it, q) {
@@ -165,7 +180,7 @@
       };
 
       buildShell(data, P, serif);
-      wire(data, P, state, serif);
+      if (P.items.length) wire(data, P, state, serif);
     }).catch(function (err) {
       fatal('데이터를 불러오지 못했어요', 'data/' + id + '.json 파일을 확인해 주세요. (' + err.message + ')');
     });
@@ -188,7 +203,8 @@
 
   function buildShell(data, P, serif) {
     var total = P.items.length;
-    var quick = (data.quickSearches || []).slice(0, 4);
+    var quick = total ? (data.quickSearches || []).slice(0, 4) : [];
+    var updated = total ? (P.latest || data.updatedAt || '') : '';
     var html = '';
 
     if (data.affiliateEnabled) {
@@ -213,7 +229,7 @@
         ? '<ul class="badges">' + data.moodBadges.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>'
         : '') +
       '<div class="hero__rule"></div>' +
-      '<p class="hero__meta"><span>Collection <b>' + total + '</b></span><span>Updated <b>' + esc(fmtDate(data.updatedAt || P.latest)) + '</b></span></p>' +
+      '<p class="hero__meta"><span>Collection <b>' + total + '</b></span><span>Updated <b>' + esc(fmtDate(updated)) + '</b></span></p>' +
       '</header>';
 
     if (data.affiliateEnabled === false && data.archiveModeNote) {
@@ -222,26 +238,35 @@
       html += '<div class="note"><i class="note__dot"></i><span>' + esc(data.disclosureNote) + '</span></div>';
     }
 
-    html += '<section class="search" aria-label="검색과 필터">' +
-      '<label class="search__box">' +
-        icon('search', 'search__icon') +
-        '<input id="q" class="search__input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" ' +
-          'placeholder="번호·키워드·제품명으로 찾기" aria-label="번호, 키워드, 제목, 제품명, 카테고리, 태그 검색">' +
-        '<button type="button" id="clear" class="search__clear" aria-label="검색어 지우기" hidden>' + icon('close') + '</button>' +
-      '</label>' +
-      '<div class="search__meta">' +
-        '<span class="search__count" id="count" aria-live="polite"></span>' +
-        '<span class="search__hint">EP.02 · 키워드 · 제품명</span>' +
-      '</div>' +
-      (quick.length
-        ? '<div class="quick" aria-label="추천 검색어"><span class="quick__label">추천 검색</span>' +
-            quick.map(function (t) { return '<button type="button" class="quick__chip" data-quick="' + esc(t) + '" aria-pressed="false">' + esc(t) + '</button>'; }).join('') +
-          '</div>'
-        : '') +
-      '<div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>' +
-      '</section>';
+    if (total) {
+      html += '<section class="search" aria-label="검색과 필터">' +
+        '<label class="search__box">' +
+          icon('search', 'search__icon') +
+          '<input id="q" class="search__input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" ' +
+            'placeholder="번호·키워드·제품명으로 찾기" aria-label="번호, 키워드, 제목, 제품명, 카테고리, 태그 검색">' +
+          '<button type="button" id="clear" class="search__clear" aria-label="검색어 지우기" hidden>' + icon('close') + '</button>' +
+        '</label>' +
+        '<div class="search__meta">' +
+          '<span class="search__count" id="count" aria-live="polite"></span>' +
+          '<span class="search__hint">EP.02 · 키워드 · 제품명</span>' +
+        '</div>' +
+        (quick.length
+          ? '<div class="quick" aria-label="추천 검색어"><span class="quick__label">추천 검색</span>' +
+              quick.map(function (t) { return '<button type="button" class="quick__chip" data-quick="' + esc(t) + '" aria-pressed="false">' + esc(t) + '</button>'; }).join('') +
+            '</div>'
+          : '') +
+        '<div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>' +
+        '</section>';
 
-    html += '<section class="list" id="list" aria-live="polite"></section>';
+      html += '<section class="list" id="list" aria-live="polite"></section>';
+    } else {
+      html += '<section class="list" aria-live="polite"><div class="empty">' +
+        '<div class="empty__mark">' + icon('sparkle') + '</div>' +
+        '<h2>아직 공개된 기록이 없어요</h2>' +
+        '<p>곧 첫 기록으로 찾아올게요. 다른 계정은 전체 허브에서 볼 수 있어요.</p>' +
+        '<a class="cta" href="' + esc(base + 'index.html') + '">전체 허브로 <span>→</span></a>' +
+        '</div></section>';
+    }
 
     html += '<footer class="foot">' +
       '<span class="foot__brand">Leessy Hub</span>' +
@@ -252,6 +277,8 @@
     html += '</main><div id="sheet-root"></div>';
 
     root.innerHTML = html;
+
+    if (!total) return;
 
     // category chips
     var chips = document.getElementById('chips');
@@ -450,7 +477,9 @@
           '<b>' + esc(it.stateLabel || '예시 / 링크 연결 전') + '</b> — ' +
           (it.url
             ? '원문 링크로 이동합니다. 가격·구성은 작성 시점 기준이며 달라질 수 있습니다.'
-            : '아직 실제 링크가 연결되지 않은 시안용 예시 항목입니다. 발행일 ' + esc(it.publishedAt || '-') + '.') +
+            : (it.status === 'published'
+              ? '게시된 기록입니다. 원문 링크는 아직 연결되지 않았습니다. 발행일 ' + esc(it.publishedAt || '-') + '.'
+              : '아직 실제 링크가 연결되지 않은 시안용 예시 항목입니다. 발행일 ' + esc(it.publishedAt || '-') + '.')) +
         '</div>' +
         '<div class="sheet__actions">' + actions + '</div>' +
       '</div>';
@@ -502,8 +531,10 @@
       }));
     }).then(function (accounts) {
       accounts = accounts.filter(Boolean);
+      var totalItems = 0;
       var html = accounts.map(function (a) {
         var P = prep(a);
+        totalItems += P.items.length;
         var t = a.theme || {};
         var latest = P.items[0];
         var style = '--a-bg:' + (t.bg || '#F6F2EA') + ';--a-surface:' + (t.surface || '#FFFDF8') + ';' +
@@ -525,6 +556,8 @@
       if (grid) grid.innerHTML = html;
       var cnt = document.getElementById('acct-count');
       if (cnt) cnt.textContent = accounts.length + ' Accounts';
+      var facts = document.getElementById('fact-collections');
+      if (facts) facts.textContent = accounts.length + '개 계정 · ' + totalItems + '개 컬렉션';
     }).catch(function (err) {
       var grid = document.getElementById('grid');
       if (grid) grid.innerHTML = '<div class="hub__note">허브 데이터를 불러오지 못했어요. 로컬 서버(예: <b>python3 -m http.server</b>)로 열었는지 확인해 주세요. (' + esc(err.message) + ')</div>';
