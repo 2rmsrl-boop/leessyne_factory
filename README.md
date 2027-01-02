@@ -53,7 +53,8 @@ bio-hub/
 │   ├─ app.js                렌더 · 검색 · 필터 · 정렬 · 시트 · URL 쿼리
 │   ├─ favicon.svg
 │   ├─ fonts/                Pretendard · Nanum Myeongjo (자체 호스팅 woff / CDN 폴백)
-│   └─ covers/               실제 캐러셀 표지 크롭 이미지 (5장)
+│   ├─ covers/               실제 캐러셀 표지 크롭 이미지 (5장)
+│   └─ pdf/                  무료 공개 PDF 자료 (zipbab-menu-board-v2.1.pdf — 메뉴판 v2.1, 53쪽·89종)
 ├─ previews/                 QA 스크린샷 (v1)
 ├─ previews_v2/              계정별 폰트 개편 후 390px 스크린샷 (v2)
 ├─ tools/qa_shots.py         Playwright QA + 캡처 스크립트 (v1)

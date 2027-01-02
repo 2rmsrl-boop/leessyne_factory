@@ -19,7 +19,7 @@
   },
   "affiliateEnabled": false,
   "disclosureNote": "실습파일은 무료로, 템플릿은 판매 페이지(크몽)로 연결됩니다. 현재는 링크 연결 전 시안입니다.",
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-02",
   "quickSearches": ["Ctrl+E", "TEXTBEFORE", "체크박스"],
   "categories": [
     { "id": "excel", "label": "엑셀", "en": "EXCEL", "icon": "grid" },
@@ -28,6 +28,23 @@
     { "id": "template", "label": "템플릿", "en": "TEMPLATE", "icon": "tag" }
   ],
   "items": [
+    {
+      "id": "excel-automation-3pack",
+      "ep": "TPL.02",
+      "title": "직장인 실무 자동화 엑셀 3종 팩",
+      "summary": "월간 보고서·데이터 정제·매출 집계 — 받은 즉시 쓰는 실무 엑셀 3종과 Excel 365 수식 가이드.",
+      "category": "template",
+      "kind": "유료 엑셀 팩",
+      "coverWord": "엑셀 3종",
+      "keywords": ["엑셀3종팩", "엑셀 3종 팩", "VSTACK", "TEXTSPLIT", "PIVOTBY", "월간보고서", "매출집계", "데이터 정제", "업무 자동화", "템플릿"],
+      "tags": ["엑셀", "템플릿"],
+      "publishedAt": "2027-01-02",
+      "status": "published",
+      "stateLabel": "판매 중 · ₩19,000",
+      "url": "https://visizca.gumroad.com/l/excel-pack-3",
+      "ctaLabel": "유료 팩 자세히 보기",
+      "detail": "직장인 실무 자동화 엑셀 3종 팩 · ₩19,000 (Gumroad)\n① VSTACK 월간보고서 통합 자동화\n② TEXTSPLIT 비정형 데이터 정제 자동화\n③ PIVOTBY 매출 집계 원클릭 대시보드\n\nExcel 365 전용 함수(VSTACK·TEXTSPLIT·PIVOTBY)는 복사용 수식 가이드로 수록되어 있고, 실제 계산은 Excel 2007+·Google Sheets·LibreOffice에서도 되는 호환 수식으로 되어 있습니다.\n※ 검증: LibreOffice Calc 26.8.4.1 실재계산·값 검산 101/101 통과. Excel 365 실기에서는 미실행 — 구매 전 참고해 주세요."
+    },
     {
       "id": "textsplit-name-split",
       "ep": "EP.05",
@@ -38,10 +55,12 @@
       "coverWord": "TEXTSPLIT",
       "keywords": ["TEXTSPLIT", "TEXTBEFORE", "TRIM", "나누기", "이름", "릴스", "수식"],
       "tags": ["엑셀", "릴스"],
-      "publishedAt": "2026-12-30",
-      "status": "ready",
-      "stateLabel": "게시 대기 / 링크 연결 전",
-      "detail": "=TRIM(TEXTSPLIT(A2,\",\")) 로 한 칸에 붙은 이름을 여러 열로 나누는 30초 릴스.\n※ 2026-12-30 게시 승인 대기 상태 · 발행 후 링크를 연결합니다."
+      "publishedAt": "2027-01-01",
+      "status": "published",
+      "stateLabel": "게시됨 · 원문 링크",
+      "url": "https://www.instagram.com/reel/DhonQVHzZRG/",
+      "ctaLabel": "게시물 보기",
+      "detail": "=TRIM(TEXTSPLIT(A2,\",\")) 로 한 칸에 붙은 이름을 여러 열로 나누는 30초 릴스.\n※ 2027-01-01 게시 · 원문 링크 연결."
     },
     {
       "id": "vstack-merge-sheets",
